@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>guon220</title>
+  <title>guon220 — portfolio</title>
 
   <meta name="google-site-verification" content="ru2rcbnG3Aq7RJ8PHkpm2X3zmTkwpDYPLAW3tv3jeQ0" />
   <meta name="description" content="guon220 — разработчик, портфолио, контакты, проекты">
@@ -74,9 +74,9 @@
     body.theme-ready .interest-card,
     body.theme-ready .project-logo,
     body.theme-ready .floating-nav a,
-    body.theme-ready .lastfm-card,
-    body.theme-ready .lastfm-refresh,
-    body.theme-ready .lastfm-art,
+    body.theme-ready .listenbrainz-card,
+    body.theme-ready .listenbrainz-refresh,
+    body.theme-ready .listenbrainz-art,
     body.theme-ready .theme-toggle i { transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.5s ease !important; }
 
     .top-controls {
@@ -247,68 +247,68 @@
     }
     body.light-theme .stack-icon { background: rgba(0,0,0,0.02); }
 
-    .lastfm-card {
+    .listenbrainz-card {
       display: flex; align-items: center; gap: 20px;
       background: var(--card-bg); border: 1px solid var(--card-border);
       border-radius: 22px; padding: 22px;
       transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
     }
-    .lastfm-card:hover { background: var(--card-hover-bg); box-shadow: var(--card-hover-shadow); }
-    .lastfm-art {
+    .listenbrainz-card:hover { background: var(--card-hover-bg); box-shadow: var(--card-hover-shadow); }
+    .listenbrainz-art {
       width: 74px; height: 74px; border-radius: 16px; flex-shrink: 0;
       background: rgba(255,255,255,0.03) center/cover no-repeat;
       border: 1px solid var(--card-border);
       display: flex; align-items: center; justify-content: center;
       font-size: 22px; color: var(--text-muted);
     }
-    .lastfm-info { flex: 1; min-width: 0; }
-    .lastfm-status { display: flex; align-items: center; gap: 7px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
-    .lastfm-status .status-dot { background: var(--text-muted); box-shadow: none; animation: none; }
-    .lastfm-status.playing .status-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulse-dot 2.5s infinite ease-in-out; }
-    .lastfm-track {
+    .listenbrainz-info { flex: 1; min-width: 0; }
+    .listenbrainz-status { display: flex; align-items: center; gap: 7px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 6px; }
+    .listenbrainz-status .status-dot { background: var(--text-muted); box-shadow: none; animation: none; }
+    .listenbrainz-status.playing .status-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; animation: pulse-dot 2.5s infinite ease-in-out; }
+    .listenbrainz-track {
       font-size: 16px; font-weight: 700; margin-bottom: 2px;
       line-height: 1.35;
       white-space: normal;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
-    .lastfm-artist {
+    .listenbrainz-artist {
       font-size: 13px; color: var(--text-muted);
       line-height: 1.45;
       white-space: normal;
       overflow-wrap: anywhere;
       word-break: break-word;
     }
-    .lastfm-eq { display: none; align-items: flex-end; gap: 3px; height: 14px; margin-top: 8px; }
-    .lastfm-status.playing ~ .lastfm-eq,
-    .lastfm-eq.active { display: flex; }
-    .lastfm-eq span { width: 3px; background: var(--nav-active); border-radius: 2px; animation: eq-bounce 1s ease-in-out infinite; }
-    .lastfm-eq span:nth-child(1) { height: 40%; animation-delay: 0s; }
-    .lastfm-eq span:nth-child(2) { height: 100%; animation-delay: 0.15s; }
-    .lastfm-eq span:nth-child(3) { height: 60%; animation-delay: 0.3s; }
-    .lastfm-eq span:nth-child(4) { height: 80%; animation-delay: 0.45s; }
+    .listenbrainz-eq { display: none; align-items: flex-end; gap: 3px; height: 14px; margin-top: 8px; }
+    .listenbrainz-status.playing ~ .listenbrainz-eq,
+    .listenbrainz-eq.active { display: flex; }
+    .listenbrainz-eq span { width: 3px; background: var(--nav-active); border-radius: 2px; animation: eq-bounce 1s ease-in-out infinite; }
+    .listenbrainz-eq span:nth-child(1) { height: 40%; animation-delay: 0s; }
+    .listenbrainz-eq span:nth-child(2) { height: 100%; animation-delay: 0.15s; }
+    .listenbrainz-eq span:nth-child(3) { height: 60%; animation-delay: 0.3s; }
+    .listenbrainz-eq span:nth-child(4) { height: 80%; animation-delay: 0.45s; }
     @keyframes eq-bounce { 0%,100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
 
-    .lastfm-refresh {
+    .listenbrainz-refresh {
       width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
       background: transparent; border: 1px solid var(--card-border);
       color: var(--text-muted); font-size: 13px; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
     }
-    .lastfm-refresh:hover { background: var(--nav-active); border-color: var(--nav-active); color: #fff; }
-    .lastfm-refresh.spinning i { animation: spin-refresh 0.7s linear; }
+    .listenbrainz-refresh:hover { background: var(--nav-active); border-color: var(--nav-active); color: #fff; }
+    .listenbrainz-refresh.spinning i { animation: spin-refresh 0.7s linear; }
     @keyframes spin-refresh { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-    .lastfm-footer {
+    .listenbrainz-footer {
       display: flex; align-items: center; gap: 10px; margin-top: 14px;
       font-size: 12.5px; color: var(--text-muted); text-decoration: none;
       transition: color 0.3s;
     }
-    .lastfm-footer i.fa-lastfm { color: #d51007; font-size: 15px; }
-    .lastfm-footer .arrow-icon { font-size: 10px; margin-left: auto; transition: transform 0.3s; }
-    .lastfm-footer:hover { color: var(--text-main); }
-    .lastfm-footer:hover .arrow-icon { transform: translateX(3px); }
+    .listenbrainz-footer i.fa-listenbrainz { color: #d51007; font-size: 15px; }
+    .listenbrainz-footer .arrow-icon { font-size: 10px; margin-left: auto; transition: transform 0.3s; }
+    .listenbrainz-footer:hover { color: var(--text-main); }
+    .listenbrainz-footer:hover .arrow-icon { transform: translateX(3px); }
 
     .toptracks-list { display: flex; flex-direction: column; gap: 10px; }
     .toptrack-row {
@@ -456,6 +456,182 @@
       .interests-grid { grid-template-columns: repeat(2, 1fr); }
       .stack-grid { grid-template-columns: 1fr; }
     }
+
+
+  /* ================================================
+     MATERIAL DESIGN 3 — complete visual layer
+     Keeps the original motion, sliders and interactions
+  ================================================ */
+  :root {
+    color-scheme: dark;
+    --md-primary: #d0bcff;
+    --md-on-primary: #381e72;
+    --md-primary-container: #4f378b;
+    --md-on-primary-container: #eaddff;
+    --md-secondary: #ccc2dc;
+    --md-on-secondary: #332d41;
+    --md-secondary-container: #4a4458;
+    --md-on-secondary-container: #e8def8;
+    --md-tertiary: #efb8c8;
+    --md-bg: #141218;
+    --md-surface: #141218;
+    --md-surface-low: #1d1b20;
+    --md-surface: #211f26;
+    --md-surface-high: #2b2930;
+    --md-surface-highest: #36343b;
+    --md-on-surface: #e6e0e9;
+    --md-on-surface-variant: #cac4d0;
+    --md-outline: #938e99;
+    --md-outline-variant: #49454f;
+    --md-error: #f2b8b5;
+    --md-radius-xs: 4px;
+    --md-radius-sm: 8px;
+    --md-radius-md: 12px;
+    --md-radius-lg: 16px;
+    --md-radius-xl: 28px;
+    --md-radius-full: 999px;
+    --bg-base: var(--md-bg);
+    --bg-point: rgba(208,188,255,.09);
+    --text-main: var(--md-on-surface);
+    --text-muted: var(--md-on-surface-variant);
+    --nav-dot: var(--md-outline-variant);
+    --nav-active: var(--md-primary);
+    --card-bg: var(--md-surface);
+    --card-border: transparent;
+    --card-hover-bg: var(--md-surface-high);
+    --card-shadow: none;
+    --card-hover-shadow: 0 3px 10px rgba(0,0,0,.18);
+  }
+  body.light-theme {
+    color-scheme: light;
+    --md-primary: #6750a4;
+    --md-on-primary: #fff;
+    --md-primary-container: #eaddff;
+    --md-on-primary-container: #21005d;
+    --md-secondary: #625b71;
+    --md-on-secondary: #fff;
+    --md-secondary-container: #e8def8;
+    --md-on-secondary-container: #1d192b;
+    --md-tertiary: #7d5260;
+    --md-bg: #f7f2fa;
+    --md-surface: #ece6f0;
+    --md-surface-low: #f1ecf4;
+    --md-surface-high: #e6e0e9;
+    --md-surface-highest: #e0dae3;
+    --md-on-surface: #1d1b20;
+    --md-on-surface-variant: #49454f;
+    --md-outline: #79747e;
+    --md-outline-variant: #cac4d0;
+    --md-error: #b3261e;
+    --bg-base: var(--md-bg);
+    --bg-point: rgba(103,80,164,.09);
+    --text-main: var(--md-on-surface);
+    --text-muted: var(--md-on-surface-variant);
+    --nav-dot: var(--md-outline-variant);
+    --nav-active: var(--md-primary);
+    --card-bg: var(--md-surface-low);
+    --card-hover-bg: var(--md-surface-high);
+    --card-hover-shadow: 0 3px 10px rgba(40,30,50,.08);
+  }
+
+  html, body { background: var(--md-bg); color: var(--md-on-surface); }
+  body { transition: background .35s ease, color .35s ease; }
+  .bg-space { background: var(--md-bg); }
+  .bg-points { opacity: .72; }
+
+  .top-controls { top: 24px; right: 28px; gap: 8px; }
+  .ctrl-btn {
+    width: 48px; height: 48px; border: 1px solid var(--md-outline-variant);
+    border-radius: var(--md-radius-full); background: var(--md-surface-high);
+    color: var(--md-on-surface); box-shadow: none;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  .ctrl-btn:hover { background: var(--md-secondary-container); color: var(--md-on-secondary-container); transform: scale(1.04); }
+  .ctrl-btn:active { transform: scale(.94); }
+  .ctrl-btn i { color: inherit; }
+
+  .floating-nav {
+    right: 24px; gap: 15px; padding: 14px 10px;
+    border-radius: var(--md-radius-full); background: var(--md-surface);
+    box-shadow: 0 2px 8px rgba(0,0,0,.12);
+  }
+  .floating-nav a { width: 8px; height: 8px; background: var(--md-outline); box-shadow: none; }
+  .floating-nav a:hover { background: var(--md-primary); transform: scale(1.5); box-shadow: none; }
+  .floating-nav a.active { width: 8px; height: 24px; border-radius: var(--md-radius-full); background: var(--md-primary); transform: none; box-shadow: none; }
+
+  .page-title { font-size: 26px; letter-spacing: -.45px; gap: 18px; margin-bottom: 26px; }
+  .page-title::after { background: var(--md-outline-variant); opacity: .65; }
+  .slide-subtitle { color: var(--md-primary); letter-spacing: 1px; }
+  .slide-dots span { height: 6px; border-radius: var(--md-radius-full); background: var(--md-outline-variant); }
+  .slide-dots span.active { background: var(--md-primary); }
+
+  .premium-row, .stack-card, .listenbrainz-card, .project-card, .about-box,
+  .comment-form, .comment-item, .toptrack-row {
+    background: var(--md-surface); border: 1px solid transparent; box-shadow: none;
+  }
+  .premium-row { min-height: 68px; border-radius: var(--md-radius-xl); padding: 18px 22px; }
+  .premium-row:hover, .stack-card:hover, .project-card:hover, .toptrack-row:hover,
+  .comment-item:hover { background: var(--md-surface-high); border-color: transparent; box-shadow: var(--md-elevation-1, 0 3px 10px rgba(0,0,0,.12)); }
+  .premium-row i.icon-main, .stack-icon, .interest-icon { color: var(--md-primary); }
+  .skill-tag { border: 1px solid var(--md-outline-variant); background: var(--md-surface-low); color: var(--md-on-surface-variant); border-radius: var(--md-radius-full); }
+  .skill-tag:hover { background: var(--md-secondary-container); border-color: transparent; color: var(--md-on-secondary-container); }
+  .stack-card { border-radius: var(--md-radius-lg); padding: 18px 20px; }
+  .stack-icon { width: 46px; height: 46px; border: 0; border-radius: var(--md-radius-md); background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .stack-card:hover .stack-icon { border: 0; background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .stack-label { color: var(--md-on-surface-variant); letter-spacing: .8px; }
+  .stack-value { color: var(--md-on-surface); }
+
+  .listenbrainz-card { border-radius: var(--md-radius-xl); padding: 20px; gap: 18px; }
+  .listenbrainz-card:hover { background: var(--md-surface-high); box-shadow: none; }
+  .listenbrainz-art { border: 0; border-radius: var(--md-radius-lg); background-color: var(--md-surface-highest); }
+  .listenbrainz-status { color: var(--md-on-surface-variant); }
+  .listenbrainz-track { color: var(--md-on-surface); }
+  .listenbrainz-artist { color: var(--md-on-surface-variant); }
+  .listenbrainz-refresh { width: 44px; height: 44px; border: 0; border-radius: var(--md-radius-full); background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .listenbrainz-refresh:hover { background: var(--md-primary); color: var(--md-on-primary); }
+  .listenbrainz-footer { color: var(--md-primary); }
+  .listenbrainz-footer i:first-child { color: var(--md-primary); }
+  .toptrack-row { border-radius: var(--md-radius-lg); padding: 14px 16px; }
+  .toptrack-rank { color: var(--md-primary); }
+
+  .interest-face { border: 1px solid transparent; border-radius: var(--md-radius-xl); background: var(--md-surface); }
+  .interest-flip:hover .interest-face.front { background: var(--md-surface-high); border-color: transparent; box-shadow: none; }
+  .interest-face.back { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border-color: transparent; }
+  .project-card { border-radius: var(--md-radius-xl); padding: 24px; }
+  .project-card:hover { transform: translateY(-3px); }
+  .project-logo { border: 0; border-radius: var(--md-radius-lg); background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  .project-card:hover .project-logo { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+  .project-stack span { background: var(--md-secondary-container); color: var(--md-on-secondary-container); border: 0; border-radius: var(--md-radius-full); padding: 5px 10px; }
+  .project-status { border-radius: var(--md-radius-full); }
+
+  .status-badge { padding: 9px 16px; border-radius: var(--md-radius-full); background: var(--md-secondary-container); border: 0; color: var(--md-on-secondary-container); }
+  .comment-form { border-radius: var(--md-radius-xl); padding: 20px; }
+  .comment-form:focus-within { border-color: var(--md-primary); }
+  .comment-form input, .comment-form textarea { color: var(--md-on-surface); }
+  .comment-form input { border-bottom-color: var(--md-outline-variant); }
+  .comment-submit { min-height: 44px; padding: 0 24px; border-radius: var(--md-radius-full); background: var(--md-primary); color: var(--md-on-primary); transition: transform .2s ease, filter .2s ease; }
+  .comment-submit:hover { transform: translateY(-1px); filter: brightness(1.07); }
+  .comment-item { border-radius: var(--md-radius-lg); padding: 16px 18px; }
+  .comment-name { color: var(--md-primary); }
+  .comments-list { scrollbar-width: thin; scrollbar-color: var(--md-outline) transparent; }
+  .updated-label { letter-spacing: 1.5px; }
+
+  button:focus-visible, a:focus-visible, .ctrl-btn:focus-visible, .interest-flip:focus-visible {
+    outline: 2px solid var(--md-primary); outline-offset: 4px;
+  }
+  @media (max-width: 700px) {
+    .top-controls { top: 14px; right: 14px; }
+    .floating-nav { right: 12px; gap: 13px; padding: 12px 8px; }
+    .page-title { font-size: 23px; margin-bottom: 20px; }
+    .premium-row { padding: 16px 18px; }
+    .project-card { padding: 20px; }
+    .listenbrainz-card { gap: 12px; padding: 16px; }
+  }
+  @media (max-height: 700px) {
+    section { padding-top: 70px; padding-bottom: 50px; }
+    .section-content { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--md-outline) transparent; }
+  }
+
   </style>
 </head>
 <body>
@@ -559,24 +735,24 @@
                 <span data-ru="Сейчас играет" data-en="Now playing">Сейчас играет</span>
                 <span style="font-size:11px;opacity:0.6" data-ru="Тяни влево →" data-en="Swipe left →">Тяни влево <i class="fas fa-arrow-right"></i></span>
               </div>
-              <div class="lastfm-card">
-                <div class="lastfm-art" id="lastfmArt"><i class="fas fa-music"></i></div>
-                <div class="lastfm-info">
-                  <div class="lastfm-status" id="lastfmStatus">
-                    <span class="status-dot" id="lastfmDot"></span>
-                    <span id="lastfmStatusText" data-ru="загрузка…" data-en="loading…">загрузка…</span>
+              <div class="listenbrainz-card">
+                <div class="listenbrainz-art" id="listenbrainzArt"><i class="fas fa-music"></i></div>
+                <div class="listenbrainz-info">
+                  <div class="listenbrainz-status" id="listenbrainzStatus">
+                    <span class="status-dot" id="listenbrainzDot"></span>
+                    <span id="listenbrainzStatusText" data-ru="загрузка…" data-en="loading…">загрузка…</span>
                   </div>
-                  <div class="lastfm-track" id="lastfmTrack">—</div>
-                  <div class="lastfm-artist" id="lastfmArtist">—</div>
-                  <div class="lastfm-eq" id="lastfmEq"><span></span><span></span><span></span><span></span></div>
+                  <div class="listenbrainz-track" id="listenbrainzTrack">—</div>
+                  <div class="listenbrainz-artist" id="listenbrainzArtist">—</div>
+                  <div class="listenbrainz-eq" id="listenbrainzEq"><span></span><span></span><span></span><span></span></div>
                 </div>
-                <button class="lastfm-refresh" id="lastfmRefresh" title="Обновить" aria-label="Refresh">
+                <button class="listenbrainz-refresh" id="listenbrainzRefresh" title="Обновить" aria-label="Refresh">
                   <i class="fas fa-arrows-rotate"></i>
                 </button>
               </div>
-              <a class="lastfm-footer" id="lastfmFooterLink" href="https://www.last.fm/" target="_blank">
-                <i class="fab fa-lastfm"></i>
-                <span id="lastfmFooterText" data-ru="Профиль на Last.fm" data-en="Last.fm profile">Профиль на Last.fm</span>
+              <a class="listenbrainz-footer" id="listenbrainzFooterLink" href="https://listenbrainz.org/" target="_blank">
+                <i class="fas fa-wave-square"></i>
+                <span id="listenbrainzFooterText" data-ru="Профиль ListenBrainz" data-en="ListenBrainz profile">Профиль ListenBrainz</span>
                 <i class="fas fa-chevron-right arrow-icon"></i>
               </a>
             </div>
@@ -584,28 +760,28 @@
             <div class="slider-slide">
               <div class="slide-subtitle">
                 <span style="font-size:11px;opacity:0.6" data-ru="← Назад" data-en="← Back">← Назад</span>
-                <span data-ru="Статистика Last.fm" data-en="Last.fm stats">Статистика Last.fm</span>
+                <span data-ru="Статистика ListenBrainz" data-en="ListenBrainz stats">Статистика ListenBrainz</span>
               </div>
               <div class="info-list">
                 <div class="stack-card">
                   <div class="stack-icon"><i class="fa-solid fa-headphones"></i></div>
                   <div>
                     <div class="stack-label" data-ru="Всего прослушано" data-en="Total scrobbles">Всего прослушано</div>
-                    <div class="stack-value" id="lastfmScrobbles">—</div>
+                    <div class="stack-value" id="listenbrainzScrobbles">—</div>
                   </div>
                 </div>
                 <div class="stack-card">
                   <div class="stack-icon"><i class="fa-solid fa-star"></i></div>
                   <div>
                     <div class="stack-label" data-ru="Любимый исполнитель" data-en="Top artist">Любимый исполнитель</div>
-                    <div class="stack-value" id="lastfmTopArtist">—</div>
+                    <div class="stack-value" id="listenbrainzTopArtist">—</div>
                   </div>
                 </div>
                 <div class="stack-card">
                   <div class="stack-icon"><i class="fa-solid fa-calendar-days"></i></div>
                   <div>
-                    <div class="stack-label" data-ru="На Last.fm с" data-en="Member since">На Last.fm с</div>
-                    <div class="stack-value" id="lastfmSince">—</div>
+                    <div class="stack-label" data-ru="Уникальных записей" data-en="Unique recordings">Уникальных записей</div>
+                    <div class="stack-value" id="listenbrainzSince">—</div>
                   </div>
                 </div>
               </div>
@@ -616,7 +792,7 @@
                 <span style="font-size:11px;opacity:0.6" data-ru="← Назад" data-en="← Back">← Назад</span>
                 <span data-ru="Топ треков" data-en="Top tracks">Топ треков</span>
               </div>
-              <div class="toptracks-list" id="lastfmTopTracks">
+              <div class="toptracks-list" id="listenbrainzTopTracks">
                 <div class="comments-loading" data-ru="загрузка…" data-en="loading…">загрузка…</div>
               </div>
             </div>
@@ -895,7 +1071,7 @@
       const next = currentLang === 'ru' ? 'en' : 'ru';
       localStorage.setItem('lang', next);
       applyLang(next);
-      if (typeof loadLastFm === 'function') loadLastFm();
+      if (typeof loadListenBrainzAll === 'function') loadListenBrainzAll();
     }
 
     applyLang(currentLang);
@@ -1053,159 +1229,150 @@
       avatar.parentElement.addEventListener('mouseleave', () => { avatar.style.transform = 'translate(0,0) scale(1)'; });
     }
 
-    /* ---------- Last.fm интеграция (Now Playing + статистика + топ треков) ---------- */
-    const LASTFM_USER    = 'guon220';
-    const LASTFM_API_KEY = '967e4c905843c01ffbc836255d9f26af';
+    /* ---------- ListenBrainz integration ---------- */
+    const LISTENBRAINZ_USER = 'guon220';
+    const LISTENBRAINZ_API = 'https://api.listenbrainz.org/1';
 
-    const lastfmArt         = document.getElementById('lastfmArt');
-    const lastfmStatus      = document.getElementById('lastfmStatus');
-    const lastfmStatusText  = document.getElementById('lastfmStatusText');
-    const lastfmTrack       = document.getElementById('lastfmTrack');
-    const lastfmArtist      = document.getElementById('lastfmArtist');
-    const lastfmRefresh     = document.getElementById('lastfmRefresh');
-    const lastfmFooterLink  = document.getElementById('lastfmFooterLink');
-    const lastfmScrobbles   = document.getElementById('lastfmScrobbles');
-    const lastfmTopArtist   = document.getElementById('lastfmTopArtist');
-    const lastfmSince       = document.getElementById('lastfmSince');
-    const lastfmTopTracks   = document.getElementById('lastfmTopTracks');
+    const listenbrainzArt = document.getElementById('listenbrainzArt');
+    const listenbrainzStatus = document.getElementById('listenbrainzStatus');
+    const listenbrainzStatusText = document.getElementById('listenbrainzStatusText');
+    const listenbrainzTrack = document.getElementById('listenbrainzTrack');
+    const listenbrainzArtist = document.getElementById('listenbrainzArtist');
+    const listenbrainzRefresh = document.getElementById('listenbrainzRefresh');
+    const listenbrainzFooterLink = document.getElementById('listenbrainzFooterLink');
+    const listenbrainzScrobbles = document.getElementById('listenbrainzScrobbles');
+    const listenbrainzTopArtist = document.getElementById('listenbrainzTopArtist');
+    const listenbrainzSince = document.getElementById('listenbrainzSince');
+    const listenbrainzTopTracks = document.getElementById('listenbrainzTopTracks');
 
-    if (lastfmFooterLink) lastfmFooterLink.href = `https://www.last.fm/user/${LASTFM_USER}`;
+    if (listenbrainzFooterLink) listenbrainzFooterLink.href = `https://listenbrainz.org/user/${encodeURIComponent(LISTENBRAINZ_USER)}/`;
 
-    let lastfmJsonpCounter = 0;
-
-    // Используем JSONP вместо fetch: API Last.fm обычно не отдаёт CORS-заголовки,
-    // из-за чего обычный fetch() блокируется браузером с ошибкой CORS.
-    // JSONP (загрузка через <script>) этому ограничению не подчиняется.
-    function lastfmRequest(params) {
-      return new Promise((resolve, reject) => {
-        const cbName = `lastfmCb_${Date.now()}_${lastfmJsonpCounter++}`;
-        const script = document.createElement('script');
-        const cleanup = () => { delete window[cbName]; script.remove(); };
-
-        window[cbName] = (data) => { resolve(data); cleanup(); };
-        script.onerror = () => { reject(new Error('Last.fm JSONP failed')); cleanup(); };
-
-        const qs = new URLSearchParams({
-          ...params,
-          user: LASTFM_USER,
-          api_key: LASTFM_API_KEY,
-          format: 'json',
-          callback: cbName
-        }).toString();
-
-        script.src = `https://ws.audioscrobbler.com/2.0/?${qs}`;
-        document.body.appendChild(script);
+    async function listenBrainzRequest(path) {
+      const response = await fetch(`${LISTENBRAINZ_API}${path}`, {
+        headers: { 'Accept': 'application/json' },
+        cache: 'no-store'
       });
+      if (!response.ok) throw new Error(`ListenBrainz API: ${response.status}`);
+      return response.json();
     }
 
-    async function loadLastFmNowPlaying() {
-      if (!LASTFM_API_KEY) return;
-      try {
-        const data = await lastfmRequest({ method: 'user.getrecenttracks', limit: 1 });
-        const track = data?.recenttracks?.track?.[0];
+    function setListenBrainzArtwork(track) {
+      const info = track?.track_metadata?.additional_info || {};
+      const releaseMbid = info.release_mbid || info.release_group_mbid;
+      const directArt = info.art_url || info.cover_art_url;
+      const art = directArt || (releaseMbid ? `https://coverartarchive.org/release/${encodeURIComponent(releaseMbid)}/front-250` : '');
+      if (art) {
+        listenbrainzArt.style.backgroundImage = `url("${art.replace(/["\\]/g, '')}")`;
+        listenbrainzArt.innerHTML = '';
+      } else {
+        listenbrainzArt.style.backgroundImage = '';
+        listenbrainzArt.innerHTML = '<i class="fas fa-music"></i>';
+      }
+    }
 
-        if (!track) {
-          lastfmStatusText.textContent = currentLang === 'ru' ? 'нет данных' : 'no data';
-          lastfmTrack.textContent = '—';
-          lastfmArtist.textContent = '';
-          lastfmStatus.classList.remove('playing');
+    async function loadListenBrainzNowPlaying() {
+      try {
+        const data = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/playing-now`);
+        let listen = data?.payload?.listens?.[0];
+        let isPlaying = Boolean(listen?.playing_now);
+
+        if (!listen) {
+          const recent = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/listens?count=1`);
+          listen = recent?.payload?.listens?.[0];
+          isPlaying = false;
+        }
+
+        const metadata = listen?.track_metadata;
+        if (!metadata) {
+          listenbrainzStatusText.textContent = currentLang === 'ru' ? 'нет данных' : 'no data';
+          listenbrainzTrack.textContent = '—';
+          listenbrainzArtist.textContent = '';
+          listenbrainzStatus.classList.remove('playing');
+          setListenBrainzArtwork(null);
           return;
         }
 
-        const isPlaying = track['@attr']?.nowplaying === 'true';
-        const art = track.image?.find(i => i.size === 'extralarge')?.['#text'] || track.image?.slice(-1)[0]?.['#text'];
-
-        lastfmTrack.textContent  = track.name || '—';
-        lastfmArtist.textContent = track.artist?.['#text'] || '';
-        lastfmStatus.classList.toggle('playing', isPlaying);
-        lastfmStatusText.textContent = isPlaying
+        listenbrainzTrack.textContent = metadata.track_name || '—';
+        listenbrainzArtist.textContent = metadata.artist_name || '';
+        listenbrainzStatus.classList.toggle('playing', isPlaying);
+        listenbrainzStatusText.textContent = isPlaying
           ? (currentLang === 'ru' ? 'сейчас играет' : 'now playing')
           : (currentLang === 'ru' ? 'слушал(а) недавно' : 'last played');
-
-        if (art) {
-          lastfmArt.style.backgroundImage = `url('${art}')`;
-          lastfmArt.innerHTML = '';
-        } else {
-          lastfmArt.style.backgroundImage = '';
-          lastfmArt.innerHTML = '<i class="fas fa-music"></i>';
-        }
+        setListenBrainzArtwork(listen);
       } catch (err) {
-        lastfmStatusText.textContent = currentLang === 'ru' ? 'ошибка загрузки' : 'failed to load';
-        console.error('Last.fm now-playing error:', err);
+        listenbrainzStatusText.textContent = currentLang === 'ru' ? 'ошибка загрузки' : 'failed to load';
+        console.error('ListenBrainz now-playing error:', err);
       }
     }
 
-    async function loadLastFmStats() {
-      if (!LASTFM_API_KEY || !lastfmScrobbles) return;
+    async function loadListenBrainzStats() {
+      if (!listenbrainzScrobbles) return;
       try {
-        const [info, topArtists] = await Promise.all([
-          lastfmRequest({ method: 'user.getinfo' }),
-          lastfmRequest({ method: 'user.gettopartists', period: 'overall', limit: 1 })
+        const [countData, artistsData, recordingsData] = await Promise.all([
+          listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/listen-count`),
+          listenBrainzRequest(`/stats/user/${encodeURIComponent(LISTENBRAINZ_USER)}/artists?range=all_time&count=1`),
+          listenBrainzRequest(`/stats/user/${encodeURIComponent(LISTENBRAINZ_USER)}/recordings?range=all_time&count=1`)
         ]);
 
-        const playcount = info?.user?.playcount;
-        lastfmScrobbles.textContent = playcount ? Number(playcount).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US') : '—';
+        const count = countData?.payload?.count;
+        const topArtist = artistsData?.payload?.artists?.[0];
+        const uniqueRecordings = recordingsData?.payload?.total_recording_count;
 
-        const registered = info?.user?.registered?.['#text'];
-        if (registered) {
-          const d = new Date(registered * 1000);
-          lastfmSince.textContent = d.toLocaleDateString(currentLang === 'ru' ? 'ru-RU' : 'en-US', { year: 'numeric', month: 'long' });
-        } else {
-          lastfmSince.textContent = '—';
-        }
-
-        const topArtist = topArtists?.topartists?.artist?.[0];
-        lastfmTopArtist.textContent = topArtist?.name || '—';
+        listenbrainzScrobbles.textContent = Number.isFinite(Number(count))
+          ? Number(count).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US') : '—';
+        listenbrainzTopArtist.textContent = topArtist?.artist_name || '—';
+        listenbrainzSince.textContent = Number.isFinite(Number(uniqueRecordings))
+          ? Number(uniqueRecordings).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US') : '—';
       } catch (err) {
-        console.error('Last.fm stats error:', err);
-        lastfmScrobbles.textContent = lastfmTopArtist.textContent = lastfmSince.textContent = (currentLang === 'ru' ? 'ошибка' : 'error');
+        console.error('ListenBrainz stats error:', err);
+        const errorText = currentLang === 'ru' ? 'ошибка' : 'error';
+        listenbrainzScrobbles.textContent = listenbrainzTopArtist.textContent = listenbrainzSince.textContent = errorText;
       }
     }
 
-    async function loadLastFmTopTracks() {
-      if (!LASTFM_API_KEY || !lastfmTopTracks) return;
+    async function loadListenBrainzTopTracks() {
+      if (!listenbrainzTopTracks) return;
       try {
-        const data = await lastfmRequest({ method: 'user.gettoptracks', period: 'overall', limit: 5 });
-        const tracks = data?.toptracks?.track || [];
-
+        const data = await listenBrainzRequest(`/stats/user/${encodeURIComponent(LISTENBRAINZ_USER)}/recordings?range=all_time&count=5`);
+        const tracks = data?.payload?.recordings || [];
         if (!tracks.length) {
-          lastfmTopTracks.innerHTML = `<div class="comments-empty">${currentLang === 'ru' ? 'Пока нет данных' : 'No data yet'}</div>`;
+          listenbrainzTopTracks.innerHTML = `<div class="comments-empty">${currentLang === 'ru' ? 'Пока нет данных' : 'No data yet'}</div>`;
           return;
         }
 
-        lastfmTopTracks.innerHTML = tracks.map((t, i) => `
+        listenbrainzTopTracks.innerHTML = tracks.map((track, index) => `
           <div class="toptrack-row">
-            <span class="toptrack-rank">${i + 1}</span>
+            <span class="toptrack-rank">${index + 1}</span>
             <div class="toptrack-info">
-              <div class="toptrack-name">${escapeHtml(t.name || '')}</div>
-              <div class="toptrack-artist">${escapeHtml(t.artist?.name || '')}</div>
+              <div class="toptrack-name">${escapeHtml(track.track_name || '')}</div>
+              <div class="toptrack-artist">${escapeHtml(track.artist_name || '')}</div>
             </div>
-            <span class="toptrack-plays">${Number(t.playcount || 0).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US')} ${currentLang === 'ru' ? 'прослуш.' : 'plays'}</span>
+            <span class="toptrack-plays">${Number(track.listen_count || 0).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US')} ${currentLang === 'ru' ? 'прослуш.' : 'plays'}</span>
           </div>
         `).join('');
       } catch (err) {
-        console.error('Last.fm top tracks error:', err);
-        lastfmTopTracks.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'ошибка загрузки' : 'failed to load'}</div>`;
+        console.error('ListenBrainz top tracks error:', err);
+        listenbrainzTopTracks.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'ошибка загрузки' : 'failed to load'}</div>`;
       }
     }
 
-    function loadLastFmAll() {
-      loadLastFmNowPlaying();
-      loadLastFmStats();
-      loadLastFmTopTracks();
+    function loadListenBrainzAll() {
+      loadListenBrainzNowPlaying();
+      loadListenBrainzStats();
+      loadListenBrainzTopTracks();
     }
 
-    if (lastfmRefresh) {
-      lastfmRefresh.addEventListener('click', () => {
-        lastfmRefresh.classList.remove('spinning');
-        void lastfmRefresh.offsetWidth;
-        lastfmRefresh.classList.add('spinning');
-        loadLastFmAll();
+    if (listenbrainzRefresh) {
+      listenbrainzRefresh.addEventListener('click', () => {
+        listenbrainzRefresh.classList.remove('spinning');
+        void listenbrainzRefresh.offsetWidth;
+        listenbrainzRefresh.classList.add('spinning');
+        loadListenBrainzAll();
       });
     }
 
-    loadLastFmAll();
-    setInterval(loadLastFmNowPlaying, 30000);
+    loadListenBrainzAll();
+    setInterval(loadListenBrainzNowPlaying, 30000);
 
     /* ---------- comments via Supabase ---------- */
     const SUPABASE_URL = 'https://eyohdmwrmmkxturvbduk.supabase.co';
