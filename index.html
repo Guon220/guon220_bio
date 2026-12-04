@@ -55,7 +55,7 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Comfortaa', sans-serif; }
 
-    html, body { height: 100%; overflow: hidden; background: var(--bg-base); color: var(--text-main); touch-action: none; }
+    html, body { height: 100%; overflow: hidden; background: var(--bg-base); color: var(--text-main); touch-action: pan-y; }
 
     body.theme-transitioning,
     body.theme-transitioning * { transition: none !important; }
@@ -122,7 +122,7 @@
 
     section { height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; padding: 0 24px; position: relative; }
 
-    .section-content { width: 100%; max-width: 660px; opacity: 0; transform: translateY(10px); transition: opacity 1.2s ease, transform 1.2s ease; }
+    .section-content { width: 100%; max-width: 660px; opacity: 0; transform: translateY(10px); transition: opacity 1.2s ease, transform 1.2s ease; overscroll-behavior: contain; }
     .section-content.profile-block { max-width: 820px; }
     .section-content.visible { opacity: 1; transform: translateY(0); }
 
@@ -408,7 +408,7 @@
     .comment-form:focus-within { border-color: var(--nav-active); }
     .comment-form input, .comment-form textarea {
       background: transparent; border: none; outline: none; color: var(--text-main);
-      font-family: 'Geist', sans-serif; font-size: 13.5px; resize: none; cursor: text;
+      font-family: inherit; font-size: 13.5px; resize: none; cursor: text;
     }
     .comment-form input::placeholder, .comment-form textarea::placeholder { color: var(--text-muted); }
     .comment-form input { padding-bottom: 8px; border-bottom: 1px solid var(--card-border); }
@@ -417,13 +417,13 @@
     .comment-hint { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
     .comment-submit {
       background: var(--nav-active); color: #fff; border: none; border-radius: 50px;
-      padding: 10px 22px; font-family: 'Geist', sans-serif; font-weight: 700; font-size: 12.5px;
+      padding: 10px 22px; font-family: inherit; font-weight: 700; font-size: 12.5px;
       cursor: pointer; transition: transform 0.25s, opacity 0.25s; flex-shrink: 0;
     }
     .comment-submit:hover { transform: scale(1.05); }
     .comment-submit:disabled { opacity: 0.5; transform: none; cursor: not-allowed; }
 
-    .comments-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 4px; }
+    .comments-list { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 4px; touch-action: pan-y; overscroll-behavior: contain; }
     .comments-list::-webkit-scrollbar { width: 5px; }
     .comments-list::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 10px; }
 
@@ -474,7 +474,6 @@
     --md-on-secondary-container: #e8def8;
     --md-tertiary: #efb8c8;
     --md-bg: #141218;
-    --md-surface: #141218;
     --md-surface-low: #1d1b20;
     --md-surface: #211f26;
     --md-surface-high: #2b2930;
@@ -504,34 +503,37 @@
   }
   body.light-theme {
     color-scheme: light;
-    --md-primary: #6750a4;
-    --md-on-primary: #fff;
-    --md-primary-container: #eaddff;
-    --md-on-primary-container: #21005d;
-    --md-secondary: #625b71;
-    --md-on-secondary: #fff;
-    --md-secondary-container: #e8def8;
-    --md-on-secondary-container: #1d192b;
-    --md-tertiary: #7d5260;
-    --md-bg: #f7f2fa;
-    --md-surface: #ece6f0;
-    --md-surface-low: #f1ecf4;
-    --md-surface-high: #e6e0e9;
-    --md-surface-highest: #e0dae3;
-    --md-on-surface: #1d1b20;
-    --md-on-surface-variant: #49454f;
-    --md-outline: #79747e;
-    --md-outline-variant: #cac4d0;
+    --md-primary: #6550a4;
+    --md-on-primary: #ffffff;
+    --md-primary-container: #e9ddff;
+    --md-on-primary-container: #241044;
+    --md-secondary: #625b70;
+    --md-on-secondary: #ffffff;
+    --md-secondary-container: #eee8f5;
+    --md-on-secondary-container: #282333;
+    --md-tertiary: #805565;
+    --md-bg: #f7f6f9;
+    --md-surface: #ffffff;
+    --md-surface-low: #fbfaff;
+    --md-surface-high: #f1eef5;
+    --md-surface-highest: #e9e4ef;
+    --md-on-surface: #24212b;
+    --md-on-surface-variant: #625d6c;
+    --md-outline: #797481;
+    --md-outline-variant: #e2dce8;
     --md-error: #b3261e;
+    --md-bg-point: rgba(101,80,164,.055);
     --bg-base: var(--md-bg);
-    --bg-point: rgba(103,80,164,.09);
+    --bg-point: var(--md-bg-point);
     --text-main: var(--md-on-surface);
     --text-muted: var(--md-on-surface-variant);
-    --nav-dot: var(--md-outline-variant);
+    --nav-dot: #c8c1d0;
     --nav-active: var(--md-primary);
-    --card-bg: var(--md-surface-low);
+    --card-bg: var(--md-surface);
+    --card-border: var(--md-outline-variant);
     --card-hover-bg: var(--md-surface-high);
-    --card-hover-shadow: 0 3px 10px rgba(40,30,50,.08);
+    --card-shadow: 0 1px 3px rgba(35,29,46,.045);
+    --card-hover-shadow: 0 8px 22px rgba(35,29,46,.075);
   }
 
   html, body { background: var(--md-bg); color: var(--md-on-surface); }
@@ -632,15 +634,142 @@
     .section-content { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--md-outline) transparent; }
   }
 
+
+  /* Light theme refinement: neutral background, clean white surfaces, consistent borders. */
+  body.light-theme,
+  body.light-theme .bg-space {
+    background: var(--md-bg);
+    color: var(--md-on-surface);
+  }
+  body.light-theme .bg-points { opacity: .48; }
+  body.light-theme .top-controls .ctrl-btn {
+    background: #ffffff;
+    border-color: var(--md-outline-variant);
+    color: var(--md-on-surface);
+    box-shadow: 0 1px 3px rgba(35,29,46,.06);
+  }
+  body.light-theme .top-controls .ctrl-btn:hover {
+    background: var(--md-secondary-container);
+    border-color: transparent;
+    color: var(--md-on-secondary-container);
+  }
+  body.light-theme .floating-nav {
+    background: rgba(255,255,255,.94);
+    border: 1px solid var(--md-outline-variant);
+    box-shadow: 0 4px 16px rgba(35,29,46,.07);
+  }
+  body.light-theme .floating-nav a { background: #c9c2d1; }
+  body.light-theme .floating-nav a.active,
+  body.light-theme .floating-nav a:hover { background: var(--md-primary); }
+  body.light-theme .premium-row,
+  body.light-theme .stack-card,
+  body.light-theme .listenbrainz-card,
+  body.light-theme .project-card,
+  body.light-theme .about-box,
+  body.light-theme .comment-form,
+  body.light-theme .comment-item,
+  body.light-theme .toptrack-row {
+    background: #ffffff;
+    border: 1px solid var(--md-outline-variant);
+    box-shadow: 0 1px 3px rgba(35,29,46,.045);
+  }
+  body.light-theme .premium-row:hover,
+  body.light-theme .stack-card:hover,
+  body.light-theme .listenbrainz-card:hover,
+  body.light-theme .project-card:hover,
+  body.light-theme .about-box:hover,
+  body.light-theme .comment-item:hover,
+  body.light-theme .toptrack-row:hover {
+    background: #fbfaff;
+    border-color: #cfc5dc;
+    box-shadow: 0 7px 20px rgba(35,29,46,.07);
+  }
+  body.light-theme .stack-icon,
+  body.light-theme .project-logo {
+    background: #f1edf7;
+    color: var(--md-primary);
+  }
+  body.light-theme .stack-card:hover .stack-icon,
+  body.light-theme .project-card:hover .project-logo {
+    background: var(--md-primary-container);
+    color: var(--md-on-primary-container);
+  }
+  body.light-theme .skill-tag {
+    background: #ffffff;
+    border-color: var(--md-outline-variant);
+    color: var(--md-on-surface-variant);
+  }
+  body.light-theme .skill-tag:hover {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+  }
+  body.light-theme .interest-face {
+    background: #ffffff;
+    border-color: var(--md-outline-variant);
+    box-shadow: 0 1px 3px rgba(35,29,46,.04);
+  }
+  body.light-theme .interest-face.back {
+    background: var(--md-secondary-container);
+    color: var(--md-on-secondary-container);
+    border-color: transparent;
+  }
+  body.light-theme .interest-flip:hover .interest-face.front {
+    background: #fbfaff;
+    border-color: #cfc5dc;
+    box-shadow: 0 7px 20px rgba(35,29,46,.07);
+  }
+  body.light-theme .listenbrainz-art {
+    background-color: #eeeaf3;
+    color: #777080;
+  }
+  body.light-theme .listenbrainz-refresh {
+    background: #f0ebf7;
+    color: var(--md-primary);
+  }
+  body.light-theme .listenbrainz-refresh:hover {
+    background: var(--md-primary);
+    color: #ffffff;
+  }
+  body.light-theme .listenbrainz-footer,
+  body.light-theme .listenbrainz-footer i:first-child,
+  body.light-theme .comment-name,
+  body.light-theme .toptrack-rank { color: var(--md-primary); }
+  body.light-theme .status-badge {
+    background: #ece6f5;
+    color: #3e3158;
+  }
+  body.light-theme .project-stack span {
+    background: #eee8f6;
+    color: #40345a;
+  }
+  body.light-theme .comment-form input,
+  body.light-theme .comment-form textarea { color: var(--md-on-surface); }
+  body.light-theme .comment-form input::placeholder,
+  body.light-theme .comment-form textarea::placeholder { color: #77717f; opacity: 1; }
+  body.light-theme .comment-submit {
+    background: var(--md-primary);
+    color: #ffffff;
+  }
+  body.light-theme .comments-list { scrollbar-color: #c9c2d1 transparent; }
+  body.light-theme .comments-list::-webkit-scrollbar-thumb { background: #c9c2d1; }
+  body.light-theme .page-title::after { background: linear-gradient(90deg, #ded8e5, transparent); }
+  body.light-theme .updated-label { color: #625d6c; opacity: .78; }
+  body.light-theme button:focus-visible,
+  body.light-theme a:focus-visible,
+  body.light-theme .ctrl-btn:focus-visible,
+  body.light-theme .interest-flip:focus-visible {
+    outline-color: var(--md-primary);
+  }
+
   </style>
 </head>
 <body>
 
   <div class="top-controls">
-    <div class="ctrl-btn" id="langBtn" onclick="toggleLang()">EN</div>
-    <div class="ctrl-btn" onclick="toggleTheme()">
-      <i class="fas fa-moon" id="themeIcon"></i>
-    </div>
+    <button type="button" class="ctrl-btn" id="langBtn" onclick="toggleLang()" aria-label="Switch language">EN</button>
+    <button type="button" class="ctrl-btn" onclick="toggleTheme()" aria-label="Switch color theme">
+      <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+    </button>
   </div>
 
   <div class="bg-space">
@@ -685,7 +814,7 @@
             <div class="slider-slide">
               <div class="slide-subtitle">
                 <span data-ru="Основное" data-en="Main">Основное</span>
-                <span style="font-size:11px;opacity:0.6" data-ru="Тяни влево →" data-en="Swipe left →">Тяни влево <i class="fas fa-arrow-right"></i></span>
+                <span style="font-size:11px;opacity:0.6"><span data-ru="Тяни влево" data-en="Swipe left">Тяни влево</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
               </div>
               <a href="https://t.me/guon220" target="_blank" class="premium-row">
                 <div class="row-left"><i class="fab fa-telegram icon-main"></i><span data-ru="Telegram личный" data-en="My Telegram">Telegram личный</span></div>
@@ -733,12 +862,12 @@
             <div class="slider-slide">
               <div class="slide-subtitle">
                 <span data-ru="Сейчас играет" data-en="Now playing">Сейчас играет</span>
-                <span style="font-size:11px;opacity:0.6" data-ru="Тяни влево →" data-en="Swipe left →">Тяни влево <i class="fas fa-arrow-right"></i></span>
+                <span style="font-size:11px;opacity:0.6"><span data-ru="Тяни влево" data-en="Swipe left">Тяни влево</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
               </div>
               <div class="listenbrainz-card">
                 <div class="listenbrainz-art" id="listenbrainzArt"><i class="fas fa-music"></i></div>
                 <div class="listenbrainz-info">
-                  <div class="listenbrainz-status" id="listenbrainzStatus">
+                  <div class="listenbrainz-status" id="listenbrainzStatus" aria-live="polite">
                     <span class="status-dot" id="listenbrainzDot"></span>
                     <span id="listenbrainzStatusText" data-ru="загрузка…" data-en="loading…">загрузка…</span>
                   </div>
@@ -911,7 +1040,7 @@
             <div class="slider-slide">
               <div class="slide-subtitle">
                 <span data-ru="Личное" data-en="Personal">Личное</span>
-                <span style="font-size:11px;opacity:0.6" data-ru="Тяни влево →" data-en="Swipe left →">Тяни влево <i class="fas fa-arrow-right"></i></span>
+                <span style="font-size:11px;opacity:0.6"><span data-ru="Тяни влево" data-en="Swipe left">Тяни влево</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
               </div>
               <div class="info-list">
                 <div class="stack-card">
@@ -1059,7 +1188,7 @@
       document.documentElement.setAttribute('data-lang', lang);
       document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
       document.querySelectorAll('[data-ru]').forEach(el => {
-        el.innerHTML = lang === 'ru' ? el.dataset.ru : el.dataset.en;
+        el.textContent = lang === 'ru' ? el.dataset.ru : el.dataset.en;
       });
       document.querySelectorAll('[data-ru-ph]').forEach(el => {
         el.placeholder = lang === 'ru' ? el.dataset.ruPh : el.dataset.enPh;
@@ -1113,25 +1242,39 @@
     const SLIDER_SECTIONS = { 1: 'socials', 2: 'music', 5: 'about' };
 
     window.addEventListener('wheel', (e) => {
-      if (isTransitioning) return;
-      if (Math.abs(e.deltaY) > 25) {
-        if (e.deltaY > 0) goToSection(currentIdx + 1);
-        else              goToSection(currentIdx - 1);
+      if (isTransitioning || Math.abs(e.deltaY) <= 25) return;
+
+      // Let the comments list and short-screen content scroll internally first.
+      const innerScroller = e.target.closest('.comments-list, .section-content');
+      if (innerScroller && innerScroller.scrollHeight > innerScroller.clientHeight + 2) {
+        const canScrollDown = e.deltaY > 0 && innerScroller.scrollTop + innerScroller.clientHeight < innerScroller.scrollHeight - 2;
+        const canScrollUp = e.deltaY < 0 && innerScroller.scrollTop > 2;
+        if (canScrollDown || canScrollUp) return;
       }
+
+      if (e.deltaY > 0) goToSection(currentIdx + 1);
+      else goToSection(currentIdx - 1);
     }, { passive: true });
 
-    let tsX = 0, tsY = 0;
-    window.addEventListener('touchstart', (e) => { tsX = e.touches[0].clientX; tsY = e.touches[0].clientY; }, { passive: true });
+    let tsX = 0, tsY = 0, touchStartTarget = null;
+    window.addEventListener('touchstart', (e) => {
+      if (!e.touches.length) return;
+      tsX = e.touches[0].clientX;
+      tsY = e.touches[0].clientY;
+      touchStartTarget = e.target;
+    }, { passive: true });
     window.addEventListener('touchend', (e) => {
-      if (isTransitioning) return;
+      if (isTransitioning || !e.changedTouches.length) return;
+      const origin = touchStartTarget;
+      touchStartTarget = null;
+      const innerScroller = origin && origin.closest ? origin.closest('.comments-list, .section-content') : null;
+      if (innerScroller && innerScroller.scrollHeight > innerScroller.clientHeight + 2) return;
       const diffX = tsX - e.changedTouches[0].clientX;
       const diffY = tsY - e.changedTouches[0].clientY;
-      const key = SLIDER_SECTIONS[currentIdx];
-      if (Math.abs(diffY) > Math.abs(diffX)) {
-        if (Math.abs(diffY) > 40) { if (diffY > 0) goToSection(currentIdx + 1); else goToSection(currentIdx - 1); }
-      } else if (key && sliders[key] && Math.abs(diffX) > 40) {
-        if (diffX > 0) sliders[key].goTo(sliders[key].current + 1);
-        else            sliders[key].goTo(sliders[key].current - 1);
+      // Horizontal swipes are handled by each slider's own drag controller.
+      if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 40) {
+        if (diffY > 0) goToSection(currentIdx + 1);
+        else goToSection(currentIdx - 1);
       }
     }, { passive: true });
 
@@ -1211,6 +1354,8 @@
 
     window.addEventListener('keydown', (e) => {
       if (isTransitioning) return;
+      const active = e.target;
+      if (active && (active.matches('input, textarea, select, [contenteditable="true"]'))) return;
       if (e.key === 'ArrowDown')  goToSection(currentIdx + 1);
       if (e.key === 'ArrowUp')    goToSection(currentIdx - 1);
       const key = SLIDER_SECTIONS[currentIdx];
@@ -1231,7 +1376,8 @@
 
     /* ---------- ListenBrainz integration ---------- */
     const LISTENBRAINZ_USER = 'guon220';
-    const LISTENBRAINZ_API = 'https://api.listenbrainz.org/1';
+    // Requests go through this site's Cloudflare Worker, so the browser never calls the API cross-origin.
+    const LISTENBRAINZ_API = '/api/listenbrainz';
 
     const listenbrainzArt = document.getElementById('listenbrainzArt');
     const listenbrainzStatus = document.getElementById('listenbrainzStatus');
@@ -1245,40 +1391,85 @@
     const listenbrainzSince = document.getElementById('listenbrainzSince');
     const listenbrainzTopTracks = document.getElementById('listenbrainzTopTracks');
 
-    if (listenbrainzFooterLink) listenbrainzFooterLink.href = `https://listenbrainz.org/user/${encodeURIComponent(LISTENBRAINZ_USER)}/`;
+    let listenBrainzNowPlayingInFlight = false;
+    let listenBrainzFullLoadInFlight = false;
 
-    async function listenBrainzRequest(path) {
-      const response = await fetch(`${LISTENBRAINZ_API}${path}`, {
-        headers: { 'Accept': 'application/json' },
-        cache: 'no-store'
-      });
-      if (!response.ok) throw new Error(`ListenBrainz API: ${response.status}`);
-      return response.json();
+    if (listenbrainzFooterLink) {
+      listenbrainzFooterLink.href = `https://listenbrainz.org/user/${encodeURIComponent(LISTENBRAINZ_USER)}/`;
     }
 
-    function setListenBrainzArtwork(track) {
-      const info = track?.track_metadata?.additional_info || {};
-      const releaseMbid = info.release_mbid || info.release_group_mbid;
+    async function listenBrainzRequest(path) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch(`${LISTENBRAINZ_API}${path}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (response.status === 204) return null;
+        if (!response.ok) {
+          const detail = await response.text().catch(() => '');
+          throw new Error(`ListenBrainz API ${response.status}${detail ? `: ${detail.slice(0, 160)}` : ''}`);
+        }
+        return await response.json();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    function setListenBrainzArtwork(listen) {
+      const metadata = listen?.track_metadata || {};
+      const info = metadata.additional_info || {};
+      const mapping = metadata.mbid_mapping || {};
+      const releaseMbid = info.release_mbid || info.caa_release_mbid || mapping.release_mbid;
+      const releaseGroupMbid = info.release_group_mbid || mapping.release_group_mbid;
       const directArt = info.art_url || info.cover_art_url;
-      const art = directArt || (releaseMbid ? `https://coverartarchive.org/release/${encodeURIComponent(releaseMbid)}/front-250` : '');
+      let art = '';
+
+      try {
+        if (directArt) {
+          const parsed = new URL(directArt);
+          if (parsed.protocol === 'https:') art = parsed.href;
+        } else if (releaseMbid) {
+          art = `https://coverartarchive.org/release/${encodeURIComponent(releaseMbid)}/front-250`;
+        } else if (releaseGroupMbid) {
+          art = `https://coverartarchive.org/release-group/${encodeURIComponent(releaseGroupMbid)}/front-250`;
+        }
+      } catch (_) {
+        art = '';
+      }
+
       if (art) {
         listenbrainzArt.style.backgroundImage = `url("${art.replace(/["\\]/g, '')}")`;
         listenbrainzArt.innerHTML = '';
       } else {
         listenbrainzArt.style.backgroundImage = '';
-        listenbrainzArt.innerHTML = '<i class="fas fa-music"></i>';
+        listenbrainzArt.innerHTML = '<i class="fas fa-music" aria-hidden="true"></i>';
       }
     }
 
     async function loadListenBrainzNowPlaying() {
+      if (listenBrainzNowPlayingInFlight) return;
+      listenBrainzNowPlayingInFlight = true;
       try {
-        const data = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/playing-now`);
-        let listen = data?.payload?.listens?.[0];
-        let isPlaying = Boolean(listen?.playing_now);
+        let data = null;
+        let listen = null;
+        let isPlaying = false;
+
+        try {
+          data = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/playing-now`);
+          listen = data?.payload?.listens?.[0] || null;
+          // ListenBrainz marks this at payload level; checking only the listen object was incorrect.
+          isPlaying = data?.payload?.playing_now === true || listen?.playing_now === true;
+        } catch (liveError) {
+          console.warn('ListenBrainz playing-now endpoint unavailable; using recent listen.', liveError);
+        }
 
         if (!listen) {
           const recent = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/listens?count=1`);
-          listen = recent?.payload?.listens?.[0];
+          listen = recent?.payload?.listens?.[0] || null;
           isPlaying = false;
         }
 
@@ -1297,69 +1488,79 @@
         listenbrainzStatus.classList.toggle('playing', isPlaying);
         listenbrainzStatusText.textContent = isPlaying
           ? (currentLang === 'ru' ? 'сейчас играет' : 'now playing')
-          : (currentLang === 'ru' ? 'слушал(а) недавно' : 'last played');
+          : (currentLang === 'ru' ? 'последний трек' : 'last played');
         setListenBrainzArtwork(listen);
       } catch (err) {
-        listenbrainzStatusText.textContent = currentLang === 'ru' ? 'ошибка загрузки' : 'failed to load';
+        listenbrainzStatusText.textContent = currentLang === 'ru' ? 'не удалось загрузить' : 'could not load';
         console.error('ListenBrainz now-playing error:', err);
+      } finally {
+        listenBrainzNowPlayingInFlight = false;
       }
+    }
+
+    function renderListenBrainzTopTracks(tracks) {
+      if (!listenbrainzTopTracks) return;
+      if (!tracks.length) {
+        listenbrainzTopTracks.innerHTML = `<div class="comments-empty">${currentLang === 'ru' ? 'Пока нет данных' : 'No data yet'}</div>`;
+        return;
+      }
+
+      listenbrainzTopTracks.innerHTML = tracks.map((track, index) => `
+        <div class="toptrack-row">
+          <span class="toptrack-rank">${index + 1}</span>
+          <div class="toptrack-info">
+            <div class="toptrack-name">${escapeHtml(track.track_name || '—')}</div>
+            <div class="toptrack-artist">${escapeHtml(track.artist_name || '')}</div>
+          </div>
+          <span class="toptrack-plays">${Number(track.listen_count || 0).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US')} ${currentLang === 'ru' ? 'прослуш.' : 'plays'}</span>
+        </div>
+      `).join('');
     }
 
     async function loadListenBrainzStats() {
       if (!listenbrainzScrobbles) return;
       try {
+        const user = encodeURIComponent(LISTENBRAINZ_USER);
         const [countData, artistsData, recordingsData] = await Promise.all([
-          listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/listen-count`),
-          listenBrainzRequest(`/stats/user/${encodeURIComponent(LISTENBRAINZ_USER)}/artists?range=all_time&count=1`),
-          listenBrainzRequest(`/stats/user/${encodeURIComponent(LISTENBRAINZ_USER)}/recordings?range=all_time&count=1`)
+          listenBrainzRequest(`/user/${user}/listen-count`),
+          listenBrainzRequest(`/stats/user/${user}/artists?range=all_time&count=1`),
+          // One response feeds both the unique-recordings number and the top-five list.
+          listenBrainzRequest(`/stats/user/${user}/recordings?range=all_time&count=5`)
         ]);
 
         const count = countData?.payload?.count;
         const topArtist = artistsData?.payload?.artists?.[0];
         const uniqueRecordings = recordingsData?.payload?.total_recording_count;
+        const locale = currentLang === 'ru' ? 'ru-RU' : 'en-US';
 
-        listenbrainzScrobbles.textContent = Number.isFinite(Number(count))
-          ? Number(count).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US') : '—';
+        listenbrainzScrobbles.textContent = Number.isFinite(Number(count)) && count !== null
+          ? Number(count).toLocaleString(locale) : '—';
         listenbrainzTopArtist.textContent = topArtist?.artist_name || '—';
-        listenbrainzSince.textContent = Number.isFinite(Number(uniqueRecordings))
-          ? Number(uniqueRecordings).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US') : '—';
+        listenbrainzSince.textContent = Number.isFinite(Number(uniqueRecordings)) && uniqueRecordings !== null
+          ? Number(uniqueRecordings).toLocaleString(locale) : '—';
+        renderListenBrainzTopTracks(recordingsData?.payload?.recordings || []);
       } catch (err) {
         console.error('ListenBrainz stats error:', err);
-        const errorText = currentLang === 'ru' ? 'ошибка' : 'error';
-        listenbrainzScrobbles.textContent = listenbrainzTopArtist.textContent = listenbrainzSince.textContent = errorText;
-      }
-    }
-
-    async function loadListenBrainzTopTracks() {
-      if (!listenbrainzTopTracks) return;
-      try {
-        const data = await listenBrainzRequest(`/stats/user/${encodeURIComponent(LISTENBRAINZ_USER)}/recordings?range=all_time&count=5`);
-        const tracks = data?.payload?.recordings || [];
-        if (!tracks.length) {
-          listenbrainzTopTracks.innerHTML = `<div class="comments-empty">${currentLang === 'ru' ? 'Пока нет данных' : 'No data yet'}</div>`;
-          return;
+        const errorText = currentLang === 'ru' ? 'недоступно' : 'unavailable';
+        listenbrainzScrobbles.textContent = errorText;
+        listenbrainzTopArtist.textContent = errorText;
+        listenbrainzSince.textContent = errorText;
+        if (listenbrainzTopTracks) {
+          listenbrainzTopTracks.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'Не удалось загрузить статистику' : 'Could not load statistics'}</div>`;
         }
-
-        listenbrainzTopTracks.innerHTML = tracks.map((track, index) => `
-          <div class="toptrack-row">
-            <span class="toptrack-rank">${index + 1}</span>
-            <div class="toptrack-info">
-              <div class="toptrack-name">${escapeHtml(track.track_name || '')}</div>
-              <div class="toptrack-artist">${escapeHtml(track.artist_name || '')}</div>
-            </div>
-            <span class="toptrack-plays">${Number(track.listen_count || 0).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US')} ${currentLang === 'ru' ? 'прослуш.' : 'plays'}</span>
-          </div>
-        `).join('');
-      } catch (err) {
-        console.error('ListenBrainz top tracks error:', err);
-        listenbrainzTopTracks.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'ошибка загрузки' : 'failed to load'}</div>`;
       }
     }
 
-    function loadListenBrainzAll() {
-      loadListenBrainzNowPlaying();
-      loadListenBrainzStats();
-      loadListenBrainzTopTracks();
+    async function loadListenBrainzAll() {
+      if (listenBrainzFullLoadInFlight) return;
+      listenBrainzFullLoadInFlight = true;
+      if (listenbrainzRefresh) listenbrainzRefresh.disabled = true;
+      try {
+        await Promise.allSettled([loadListenBrainzNowPlaying(), loadListenBrainzStats()]);
+      } finally {
+        listenBrainzFullLoadInFlight = false;
+        if (listenbrainzRefresh) listenbrainzRefresh.disabled = false;
+      }
     }
 
     if (listenbrainzRefresh) {
@@ -1372,7 +1573,9 @@
     }
 
     loadListenBrainzAll();
-    setInterval(loadListenBrainzNowPlaying, 30000);
+    setInterval(() => {
+      if (!document.hidden) loadListenBrainzNowPlaying();
+    }, 30000);
 
     /* ---------- comments via Supabase ---------- */
     const SUPABASE_URL = 'https://eyohdmwrmmkxturvbduk.supabase.co';
@@ -1393,6 +1596,7 @@
     function fmtCommentTime(iso) {
       try {
         const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return '';
         return dt.toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
       } catch { return ''; }
     }
@@ -1414,21 +1618,27 @@
     }
 
     async function loadComments() {
+      if (!commentsList) return;
       if (!sb) {
         commentsList.innerHTML = '<div class="comments-error">Supabase SDK не загрузился</div>';
         return;
       }
-      const { data, error } = await sb
-        .from('comments')
-        .select('name, message, created_at')
-        .order('created_at', { ascending: false })
-        .limit(100);
+      try {
+        const { data, error } = await sb
+          .from('comments')
+          .select('name, message, created_at')
+          .order('created_at', { ascending: false })
+          .limit(100);
 
-      if (error) {
-        commentsList.innerHTML = `<div class="comments-error">ошибка загрузки: ${escapeHtml(error.message)}</div>`;
-        return;
+        if (error) {
+          commentsList.innerHTML = `<div class="comments-error">ошибка загрузки: ${escapeHtml(error.message)}</div>`;
+          return;
+        }
+        renderComments(data || []);
+      } catch (err) {
+        console.error('Comments loading error:', err);
+        commentsList.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'Не удалось загрузить комментарии' : 'Could not load comments'}</div>`;
       }
-      renderComments(data || []);
     }
 
     if (commentForm) {
@@ -1443,20 +1653,22 @@
         // ИСПРАВЛЕНИЕ: Если имя пустое, передаем "Анон" или "Anonymous"
         const userName = commentName.value.trim() || (currentLang === 'ru' ? 'Анон' : 'Anonymous');
 
-        const { error } = await sb.from('comments').insert({
-          name: userName,
-          message: message.slice(0, 400)
-        });
+        try {
+          const { error } = await sb.from('comments').insert({
+            name: userName,
+            message: message.slice(0, 400)
+          });
 
-        if (error) {
-          commentHint.textContent = currentLang === 'ru' ? 'ошибка отправки' : 'failed to send';
-          console.error(error); // Поможет видеть детали ошибки в консоли
-        } else {
+          if (error) throw error;
           commentMsg.value = '';
-          commentHint.textContent = '';
-          loadComments();
+          commentHint.textContent = currentLang === 'ru' ? 'отправлено' : 'sent';
+          await loadComments();
+        } catch (err) {
+          commentHint.textContent = currentLang === 'ru' ? 'ошибка отправки' : 'failed to send';
+          console.error('Comment submission error:', err);
+        } finally {
+          commentSubmit.disabled = false;
         }
-        commentSubmit.disabled = false;
       });
     }
 
