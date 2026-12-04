@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111318">
+  <title>guon220 — portfolio</title>
+
+  <meta name="google-site-verification" content="ru2rcbnG3Aq7RJ8PHkpm2X3zmTkwpDYPLAW3tv3jeQ0" />
+  <meta name="description" content="guon220 — разработчик, портфолио, контакты, проекты">
+  <meta property="og:title" content="guon220">
+  <meta property="og:description" content="разработчик">
+  <meta property="og:image" content="https://i.ibb.co/5W1k4wpS/viber-2025-01-19-11-30-43-822.jpg">
+  <meta property="og:url" content="https://guon220.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="guon220">
+  <meta name="twitter:description" content="разработчик">
+  <meta name="twitter:image" content="https://i.ibb.co/5W1k4wpS/viber-2025-01-19-11-30-43-822.jpg">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23a855f7'/><text y='.9em' font-size='72' x='50%' text-anchor='middle' dominant-baseline='auto' dy='0.1em'>g</text></svg>">
+  
+  
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+  <style>
+ :root {
+  color-scheme: dark;
+  --md-primary: #D0BCFF;
+  --md-on-primary: #381E72;
+  --md-primary-container: #4F378B;
+  --md-on-primary-container: #EADDFF;
+  --md-secondary: #CCC2DC;
+  --md-on-secondary: #332D41;
+  --md-secondary-container: #4A4458;
+  --md-on-secondary-container: #E8DEF8;
+  --md-tertiary: #EFB8C8;
+  --md-on-tertiary: #492532;
+  --md-tertiary-container: #633B48;
+  --md-on-tertiary-container: #FFD9E3;
+  --md-bg: #111318;
+  --md-surface: #14161B;
+  --md-surface-low: #191B20;
+  --md-surface-container: #1E2026;
+  --md-surface-high: #282A31;
+  --md-surface-highest: #33353D;
+  --md-on-surface: #E5E1E9;
+  --md-on-surface-variant: #C8C4CE;
+  --md-outline: #918D97;
+  --md-outline-variant: #45464F;
+  --md-error: #F2B8B5;
+  --md-success: #79D6A1;
+  --md-radius-sm: 12px;
+  --md-radius-md: 16px;
+  --md-radius-lg: 20px;
+  --md-radius-xl: 28px;
+  --md-radius-full: 999px;
+  --md-motion: cubic-bezier(.2,.8,.2,1);
+  --bg-base: var(--md-bg);
+  --text-main: var(--md-on-surface);
+  --text-muted: var(--md-on-surface-variant);
+  --nav-active: var(--md-primary);
+  --nav-dot: var(--md-outline);
+  --card-bg: var(--md-surface-container);
+  --card-border: var(--md-outline-variant);
+  --card-hover-bg: var(--md-surface-high);
+  --card-shadow: 0 1px 2px rgba(0,0,0,.14);
+  --card-hover-shadow: 0 2px 6px rgba(0,0,0,.18);
+}
+
+body.light-theme {
+  color-scheme: light;
+  --md-primary: #6750A4;
+  --md-on-primary: #FFFFFF;
+  --md-primary-container: #EADDFF;
+  --md-on-primary-container: #21005D;
+  --md-secondary: #625B71;
+  --md-on-secondary: #FFFFFF;
+  --md-secondary-container: #E8DEF8;
+  --md-on-secondary-container: #1D192B;
+  --md-tertiary: #7D5260;
+  --md-on-tertiary: #FFFFFF;
+  --md-tertiary-container: #FFD8E4;
+  --md-on-tertiary-container: #31111D;
+  --md-bg: #F7F5FA;
+  --md-surface: #FEFCFF;
+  --md-surface-low: #F3F0F6;
+  --md-surface-container: #EEEBF2;
+  --md-surface-high: #E8E4EC;
+  --md-surface-highest: #E2DDE6;
+  --md-on-surface: #1D1B20;
+  --md-on-surface-variant: #49454F;
+  --md-outline: #79747E;
+  --md-outline-variant: #CAC4D0;
+  --md-error: #BA1A1A;
+  --md-success: #18794E;
+  --bg-base: var(--md-bg);
+  --text-main: var(--md-on-surface);
+  --text-muted: var(--md-on-surface-variant);
+  --nav-active: var(--md-primary);
+  --nav-dot: var(--md-outline);
+  --card-bg: var(--md-surface-container);
+  --card-border: var(--md-outline-variant);
+  --card-hover-bg: var(--md-surface-high);
+  --card-shadow: 0 1px 2px rgba(38,30,51,.05);
+  --card-hover-shadow: 0 2px 6px rgba(38,30,51,.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--md-bg); color: var(--md-on-surface); touch-action: pan-y; }
+body { transition: background-color .25s ease, color .25s ease; }
+body.theme-transitioning, body.theme-transitioning * { transition: none !important; }
+body.theme-ready { transition: background-color .25s ease, color .25s ease; }
+a { color: inherit; text-decoration: none; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 72px;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: minmax(110px, 1fr) auto minmax(110px, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 0 clamp(20px, 4vw, 64px);
+  background: var(--md-surface);
+  border-bottom: 1px solid var(--md-outline-variant);
+}
+.brand {
+  justify-self: start;
+  color: var(--md-on-surface);
+  font-size: 21px;
+  line-height: 1;
+  font-weight: 750;
+  letter-spacing: -.7px;
+}
+.brand span { color: var(--md-primary); }
+.floating-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+}
+.floating-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: var(--md-radius-full);
+  color: var(--md-on-surface-variant);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+.floating-nav a i { display: none; }
+.floating-nav a:hover { background: var(--md-surface-high); color: var(--md-on-surface); }
+.floating-nav a:active { transform: scale(.97); }
+.floating-nav a.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.top-controls {
+  justify-self: end;
+  position: static;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ctrl-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: var(--md-radius-full);
+  background: var(--md-surface-high);
+  color: var(--md-on-surface);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+.ctrl-btn i { color: inherit; font-size: 16px; }
+.ctrl-btn:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.ctrl-btn:active { transform: scale(.94); }
+
+.bg-space { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--md-bg); pointer-events: none; }
+.bg-points { display: none; }
+.scroll-wrapper { position: relative; z-index: 1; width: 100%; height: 100vh; transition: transform .65s var(--md-motion); will-change: transform; }
+section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100vh;
+  padding: 94px 92px 42px 24px;
+}
+.section-content {
+  width: 100%;
+  max-width: 820px;
+  max-height: calc(100dvh - 142px);
+  overflow-y: auto;
+  padding: 8px 8px 16px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .4s ease, transform .4s var(--md-motion);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--md-outline-variant) transparent;
+}
+.section-content::-webkit-scrollbar { width: 5px; }
+.section-content::-webkit-scrollbar-thumb { background: var(--md-outline-variant); border-radius: 99px; }
+.section-content.visible { opacity: 1; transform: translateY(0); }
+.section-content.profile-block { max-width: 940px; }
+
+.profile-block { display: flex; align-items: center; justify-content: center; gap: 54px; text-align: left; margin: 0 auto; }
+.profile-block::before, .profile-block::after { content: none; }
+.avatar {
+  width: 224px;
+  height: 224px;
+  flex: 0 0 224px;
+  border: 4px solid var(--md-surface-highest);
+  border-radius: 50%;
+  outline: 1px solid var(--md-outline-variant);
+  outline-offset: 3px;
+  background: url('https://i.ibb.co/5W1k4wpS/viber-2025-01-19-11-30-43-822.jpg') center/cover no-repeat;
+  box-shadow: none;
+  transition: transform .3s var(--md-motion), border-color .25s ease;
+  will-change: transform;
+}
+.profile-block:hover .avatar { transform: translateY(-2px); border-color: var(--md-primary); }
+.profile-text { flex: 1; min-width: 0; }
+.profile-text::before { content: none; }
+.profile-block h1 { margin-bottom: 14px; min-height: 1.12em; color: var(--md-on-surface); font-size: clamp(46px, 6vw, 68px); font-weight: 750; line-height: 1.05; letter-spacing: -2px; }
+.profile-desc { max-width: 490px; margin-bottom: 20px; }
+.profile-desc p { margin-bottom: 7px; color: var(--md-on-surface-variant); font-size: 15px; line-height: 1.7; }
+.profile-desc p:last-child { margin-bottom: 0; }
+.typing-cursor { display: inline-block; width: 3px; height: .82em; margin-left: 4px; vertical-align: middle; border-radius: 2px; background: var(--md-primary); animation: blink 1s step-end infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.profile-meta { display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; color: var(--md-on-surface-variant); font-size: 14px; }
+.profile-meta span { display: inline-flex; align-items: center; gap: 6px; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+.button-primary, .button-tonal {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--md-radius-full);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .18s ease;
+}
+.button-primary { background: var(--md-primary); color: var(--md-on-primary); }
+.button-primary:hover { filter: brightness(1.05); }
+.button-tonal { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+.button-tonal:hover { background: var(--md-surface-highest); }
+.button-primary:active, .button-tonal:active { transform: scale(.97); }
+.status-badge { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-full); background: var(--md-surface-container); color: var(--md-on-surface-variant); font-size: 12px; font-weight: 600; }
+.status-dot { width: 8px; height: 8px; flex: 0 0 8px; border-radius: 50%; background: var(--md-success); animation: pulse-dot 2.5s ease-in-out infinite; }
+.status-dot.busy { background: #D98B43; }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); color: var(--md-on-surface-variant); font-size: 11px; letter-spacing: .2px; animation: bounce 2.8s ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translate(-50%, 0); opacity: .65; } 50% { transform: translate(-50%, -5px); opacity: 1; } }
+
+.page-title { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; color: var(--md-on-surface); font-size: clamp(25px, 3vw, 31px); font-weight: 700; line-height: 1.2; letter-spacing: -.7px; }
+.page-title::before { content: none; }
+.page-title::after { content: ''; height: 1px; flex: 1; background: var(--md-outline-variant); }
+.slider-viewport { position: relative; width: 100%; overflow: hidden; cursor: grab; user-select: none; touch-action: pan-y; }
+.slider-viewport.dragging { cursor: grabbing; }
+.slider-track { display: flex; width: 100%; transition: transform .42s var(--md-motion); will-change: transform; }
+.slider-slide { display: flex; flex: 0 0 100%; flex-direction: column; gap: 12px; width: 100%; padding: 2px; box-sizing: border-box; }
+.slide-subtitle { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 6px; color: var(--md-primary); font-size: 12px; font-weight: 700; letter-spacing: .5px; }
+.slide-subtitle span:last-child { color: var(--md-on-surface-variant); font-size: 11px !important; font-weight: 500; letter-spacing: 0; }
+.slide-dots { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 16px; }
+.slide-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--md-outline-variant); cursor: pointer; transition: width .2s ease, background-color .2s ease; }
+.slide-dots span.active { width: 20px; border-radius: 99px; background: var(--md-primary); }
+
+.premium-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 62px;
+  padding: 15px 18px;
+  border: 1px solid var(--md-outline-variant);
+  border-radius: var(--md-radius-lg);
+  background: var(--md-surface-container-low);
+  color: var(--md-on-surface);
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.premium-row:hover { background: var(--md-surface-container); border-color: var(--md-outline); transform: translateY(-1px); }
+.row-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.premium-row i.icon-main { color: var(--md-primary); font-size: 18px; }
+.premium-row .arrow-icon { color: var(--md-on-surface-variant); font-size: 12px; transition: transform .18s ease; }
+.premium-row:hover .arrow-icon { transform: translateX(3px); }
+.skills-wrap { display: flex; flex-wrap: wrap; gap: 9px; }
+.skill-tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid var(--md-outline); border-radius: 8px; background: transparent; color: var(--md-on-surface-variant); font-size: 12px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+.skill-tag:hover { background: var(--md-secondary-container); border-color: transparent; color: var(--md-on-secondary-container); }
+.skill-tag i { color: var(--md-primary); font-size: 13px; }
+.stack-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.info-list { display: flex; flex-direction: column; gap: 10px; }
+.stack-card { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 15px 17px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-lg); background: var(--md-surface-container-low); transition: background-color .18s ease, border-color .18s ease; }
+.stack-card:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+.stack-icon { display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 16px; }
+.stack-label { margin-bottom: 4px; color: var(--md-on-surface-variant); font-size: 11px; font-weight: 600; letter-spacing: .25px; }
+.stack-value { color: var(--md-on-surface); font-size: 15px; font-weight: 650; overflow-wrap: anywhere; }
+
+.listenbrainz-card { display: flex; align-items: center; gap: 16px; padding: 18px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-lg); background: var(--md-surface-container-low); transition: background-color .18s ease, border-color .18s ease; }
+.listenbrainz-card::after { content: none; }
+.listenbrainz-card:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+.listenbrainz-art { display: grid; place-items: center; width: 88px; height: 88px; flex: 0 0 88px; overflow: hidden; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-md); background-color: var(--md-surface-high); color: var(--md-primary); box-shadow: none; }
+.listenbrainz-info { min-width: 0; flex: 1; }
+.listenbrainz-status { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; color: var(--md-on-surface-variant); font-size: 11px; font-weight: 650; }
+.listenbrainz-status .status-dot { width: 7px; height: 7px; flex-basis: 7px; }
+.listenbrainz-track { overflow: hidden; color: var(--md-on-surface); font-size: 17px; font-weight: 700; line-height: 1.35; text-overflow: ellipsis; }
+.listenbrainz-artist { overflow: hidden; margin-top: 3px; color: var(--md-on-surface-variant); font-size: 13px; text-overflow: ellipsis; }
+.listenbrainz-eq { display: flex; align-items: flex-end; gap: 3px; height: 15px; margin-top: 9px; opacity: .35; }
+.listenbrainz-eq span { width: 3px; height: 5px; border-radius: 3px; background: var(--md-primary); }
+.listenbrainz-status.playing ~ .listenbrainz-eq, .listenbrainz-eq.active { opacity: 1; }
+.listenbrainz-status.playing ~ .listenbrainz-eq span, .listenbrainz-eq.active span { animation: eq-bounce .7s ease-in-out infinite alternate; }
+.listenbrainz-eq span:nth-child(2) { animation-delay: .16s; }
+.listenbrainz-eq span:nth-child(3) { animation-delay: .3s; }
+.listenbrainz-eq span:nth-child(4) { animation-delay: .08s; }
+@keyframes eq-bounce { from { height: 4px; } to { height: 14px; } }
+.listenbrainz-refresh { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; border: 1px solid var(--md-outline-variant); border-radius: 50%; background: var(--md-surface-high); color: var(--md-on-surface); cursor: pointer; transition: transform .2s ease, background-color .2s ease; }
+.listenbrainz-refresh:hover { background: var(--md-secondary-container); transform: rotate(20deg); }
+.listenbrainz-refresh:active { transform: scale(.94); }
+.listenbrainz-refresh.spinning i { animation: spin-refresh .8s linear infinite; }
+@keyframes spin-refresh { to { transform: rotate(360deg); } }
+.listenbrainz-footer { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 15px; border-radius: var(--md-radius-md); background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 12px; font-weight: 650; transition: background-color .18s ease; }
+.listenbrainz-footer .arrow-icon { margin-left: auto; }
+.listenbrainz-footer:hover { background: var(--md-primary-container); color: var(--md-on-primary-container); }
+.toptracks-list { display: flex; flex-direction: column; gap: 8px; }
+.toptrack-row { display: flex; align-items: center; gap: 13px; padding: 12px 14px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-md); background: var(--md-surface-container-low); transition: background-color .18s ease, border-color .18s ease; }
+.toptrack-row:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+.toptrack-rank { width: 24px; flex: 0 0 24px; color: var(--md-primary); text-align: center; font-size: 13px; font-weight: 700; }
+.toptrack-info { flex: 1; min-width: 0; }
+.toptrack-name { overflow: hidden; color: var(--md-on-surface); font-size: 13px; font-weight: 650; white-space: nowrap; text-overflow: ellipsis; }
+.toptrack-artist { overflow: hidden; color: var(--md-on-surface-variant); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.toptrack-plays { flex: 0 0 auto; color: var(--md-on-surface-variant); font-size: 11px; white-space: nowrap; }
+
+.interests-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.interest-flip { position: relative; height: 132px; perspective: 1000px; cursor: pointer; }
+.interest-flip-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s var(--md-motion); }
+.interest-flip.flipped .interest-flip-inner { transform: rotateY(180deg); }
+.interest-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-lg); background: var(--md-surface-container-low); text-align: center; backface-visibility: hidden; transition: background-color .18s ease, border-color .18s ease; }
+.interest-face.front { color: var(--md-on-surface); }
+.interest-face.back { transform: rotateY(180deg); background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 12px; font-weight: 550; line-height: 1.5; }
+.interest-flip:hover .interest-face.front { background: var(--md-surface-container); border-color: var(--md-outline); }
+.interest-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: var(--md-tertiary-container); color: var(--md-on-tertiary-container); font-size: 17px; }
+.interest-label { color: var(--md-on-surface); font-size: 12px; font-weight: 650; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; }
+.project-card { position: relative; display: flex; flex-direction: column; gap: 13px; min-height: 190px; padding: 20px; overflow: hidden; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-lg); background: var(--md-surface-container-low); color: var(--md-on-surface); transition: background-color .18s ease, border-color .18s ease, transform .18s ease; }
+.project-card::after { content: none; }
+.project-card:hover { background: var(--md-surface-container); border-color: var(--md-outline); transform: translateY(-2px); }
+.project-header { display: flex; align-items: center; justify-content: space-between; }
+.project-logo { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 12px; background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 18px; }
+.project-logo img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.project-card .arrow-icon { color: var(--md-on-surface-variant); font-size: 12px; }
+.project-meta h3 { margin-bottom: 6px; color: var(--md-on-surface); font-size: 16px; font-weight: 700; }
+.project-meta p { margin-bottom: 9px; color: var(--md-on-surface-variant); font-size: 12px; line-height: 1.6; }
+.project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+.project-stack span { padding: 4px 8px; border: 1px solid var(--md-outline-variant); border-radius: 6px; color: var(--md-on-surface-variant); font-size: 10px; }
+.project-status { position: absolute; top: 21px; right: 21px; padding: 4px 9px; border-radius: var(--md-radius-full); background: var(--md-secondary-container); color: var(--md-on-secondary-container); font-size: 10px; font-weight: 650; }
+.about-box { padding: 24px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-lg); background: var(--md-surface-container-low); }
+.about-box p { margin-bottom: 14px; color: var(--md-on-surface-variant); font-size: 13px; line-height: 1.75; }
+.about-box p:last-child { margin-bottom: 0; }
+
+.comments-wrap { display: flex; flex-direction: column; gap: 14px; max-height: 62vh; }
+.comment-form { display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-lg); background: var(--md-surface-container-low); transition: border-color .18s ease, background-color .18s ease; }
+.comment-form:focus-within { border-color: var(--md-primary); }
+.comment-form input, .comment-form textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-md); outline: none; background: var(--md-surface); color: var(--md-on-surface); font-size: 13px; resize: vertical; transition: border-color .18s ease, background-color .18s ease; }
+.comment-form input:focus, .comment-form textarea:focus { border-color: var(--md-primary); background: var(--md-surface); }
+.comment-form input::placeholder, .comment-form textarea::placeholder { color: var(--md-on-surface-variant); }
+.comment-form textarea { min-height: 74px; line-height: 1.55; }
+.comment-form-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.comment-hint { color: var(--md-on-surface-variant); font-size: 11px; }
+.comment-submit { min-height: 42px; padding: 0 20px; border: 0; border-radius: var(--md-radius-full); background: var(--md-primary); color: var(--md-on-primary); font-size: 12px; font-weight: 700; cursor: pointer; transition: filter .18s ease, transform .18s ease; }
+.comment-submit:hover { filter: brightness(1.05); }
+.comment-submit:active { transform: scale(.97); }
+.comment-submit:disabled { opacity: .55; cursor: not-allowed; }
+.comments-list { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 3px; touch-action: pan-y; overscroll-behavior: contain; }
+.comments-list::-webkit-scrollbar { width: 5px; }
+.comments-list::-webkit-scrollbar-thumb { border-radius: 99px; background: var(--md-outline-variant); }
+.comment-item { padding: 13px 15px; border: 1px solid var(--md-outline-variant); border-radius: var(--md-radius-md); background: var(--md-surface-container-low); opacity: 0; transform: translateY(7px); animation: commentIn .35s ease forwards; transition: background-color .18s ease, border-color .18s ease; }
+.comment-item:hover { background: var(--md-surface-container); border-color: var(--md-outline); }
+@keyframes commentIn { to { opacity: 1; transform: translateY(0); } }
+.comment-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 5px; }
+.comment-name { color: var(--md-primary); font-size: 13px; font-weight: 700; }
+.comment-time { flex-shrink: 0; color: var(--md-on-surface-variant); font-size: 10px; }
+.comment-msg { color: var(--md-on-surface); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; }
+.comments-empty, .comments-loading, .comments-error { padding: 13px 0; color: var(--md-on-surface-variant); text-align: center; font-size: 12px; }
+.comments-error { color: var(--md-error); }
+.updated-label { position: fixed; z-index: 50; bottom: 16px; left: 50%; transform: translateX(-50%); color: var(--md-on-surface-variant); font-size: 10px; opacity: .72; white-space: nowrap; }
+button:focus-visible, a:focus-visible, .interest-flip:focus-visible { outline: 2px solid var(--md-primary); outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+
+@media (max-width: 1050px) {
+  .site-header { grid-template-columns: minmax(90px, auto) 1fr minmax(88px, auto); gap: 10px; padding-inline: 20px; }
+  .floating-nav { gap: 1px; }
+  .floating-nav a { padding-inline: 9px; font-size: 12px; }
+}
+@media (max-width: 760px) {
+  .site-header { height: 62px; grid-template-columns: 1fr auto; padding: 0 16px; }
+  .brand { font-size: 20px; }
+  .top-controls { gap: 7px; }
+  .ctrl-btn { width: 38px; height: 38px; }
+  .floating-nav {
+    position: fixed;
+    inset: auto 10px max(9px, env(safe-area-inset-bottom)) 10px;
+    z-index: 120;
+    display: flex;
+    justify-content: space-around;
+    gap: 0;
+    padding: 7px 4px;
+    border: 1px solid var(--md-outline-variant);
+    border-radius: 18px;
+    background: var(--md-surface-container);
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .floating-nav a {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 5px 2px;
+    border-radius: 12px;
+    font-size: 9px;
+    line-height: 1;
+  }
+  .floating-nav a i { display: block; font-size: 15px; }
+  .floating-nav a.active { background: var(--md-secondary-container); color: var(--md-on-secondary-container); }
+  section { padding: 78px 14px 88px; }
+  .section-content { max-width: 650px; max-height: calc(100dvh - 154px); padding: 6px 3px 14px; }
+  .section-content.profile-block { max-width: 650px; }
+  .profile-block { flex-direction: column; gap: 23px; text-align: center; }
+  .avatar { width: 148px; height: 148px; flex-basis: 148px; }
+  .profile-block h1 { min-height: 1.1em; margin-bottom: 11px; font-size: clamp(38px, 9vw, 48px); letter-spacing: -1.4px; }
+  .profile-desc { max-width: 440px; margin: 0 auto 16px; }
+  .profile-desc p { font-size: 14px; }
+  .profile-meta { justify-content: center; margin-bottom: 12px; }
+  .hero-actions { justify-content: center; margin-top: 16px; }
+  .status-badge { margin: 0 auto; }
+  .scroll-hint { bottom: 76px; }
+  .comments-wrap { max-height: 56vh; }
+  .updated-label { display: none; }
+}
+@media (max-width: 520px) {
+  .page-title { margin-bottom: 18px; font-size: 24px; }
+  .projects-grid { grid-template-columns: 1fr; gap: 10px; }
+  .interests-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+  .interest-flip { height: 116px; }
+  .interest-face { padding: 11px; }
+  .stack-grid { grid-template-columns: 1fr; }
+  .listenbrainz-card { gap: 11px; padding: 13px; }
+  .listenbrainz-art { width: 64px; height: 64px; flex-basis: 64px; border-radius: 12px; }
+  .listenbrainz-track { font-size: 14px; }
+  .listenbrainz-artist { font-size: 12px; }
+  .listenbrainz-refresh { width: 36px; height: 36px; flex-basis: 36px; }
+  .toptrack-row { gap: 9px; padding: 10px; }
+  .toptrack-plays { font-size: 9px; }
+  .premium-row { min-height: 56px; padding: 13px 14px; }
+  .project-card { min-height: 0; padding: 17px; }
+  .about-box { padding: 18px; }
+  .comment-form { padding: 13px; }
+  .comment-form-row { align-items: flex-end; }
+  .floating-nav a { font-size: 8px; }
+  .floating-nav a i { font-size: 14px; }
+}
+@media (max-width: 370px) {
+  .floating-nav { inset-inline: 5px; }
+  .floating-nav a { padding-inline: 1px; font-size: 7px; }
+}
+@media (max-height: 700px) and (min-width: 761px) {
+  section { padding-top: 82px; padding-bottom: 22px; }
+  .section-content { max-height: calc(100dvh - 112px); }
+  .avatar { width: 184px; height: 184px; flex-basis: 184px; }
+  .profile-block { gap: 38px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-cursor, .status-dot, .scroll-hint, .listenbrainz-eq span { animation-duration: 2.5s; }
+  .scroll-wrapper, .section-content, .slider-track, .interest-flip-inner { transition-duration: .2s; }
+}
+
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#profile" onclick="goToSection(0);return false" aria-label="guon220 home">guon220<span>.</span></a>
+    <nav class="floating-nav" id="asideNav" aria-label="Навигация">
+      <a data-section="4" href="#projects" onclick="goToSection(4);return false" aria-label="Проекты"><i class="fas fa-code" aria-hidden="true"></i><span data-ru="Проекты" data-en="Projects">Проекты</span></a>
+      <a data-section="2" href="#music" onclick="goToSection(2);return false" aria-label="Музыка"><i class="fas fa-music" aria-hidden="true"></i><span data-ru="Музыка" data-en="Music">Музыка</span></a>
+      <a data-section="3" href="#interests" onclick="goToSection(3);return false" aria-label="Интересы"><i class="fas fa-star" aria-hidden="true"></i><span data-ru="Интересы" data-en="Interests">Интересы</span></a>
+      <a data-section="5" href="#about" onclick="goToSection(5);return false" aria-label="Обо мне"><i class="fas fa-user" aria-hidden="true"></i><span data-ru="Обо мне" data-en="About">Обо мне</span></a>
+      <a data-section="1" href="#socials" onclick="goToSection(1);return false" aria-label="Связь"><i class="fas fa-paper-plane" aria-hidden="true"></i><span data-ru="Связь" data-en="Contact">Связь</span></a>
+      <a data-section="6" href="#comments" onclick="goToSection(6);return false" aria-label="Комментарии"><i class="fas fa-comments" aria-hidden="true"></i><span data-ru="Чат" data-en="Comments">Чат</span></a>
+    </nav>
+    <div class="top-controls">
+      <button type="button" class="ctrl-btn" id="langBtn" onclick="toggleLang()" aria-label="Switch language">EN</button>
+      <button type="button" class="ctrl-btn" onclick="toggleTheme()" aria-label="Switch color theme">
+        <i class="fas fa-moon" id="themeIcon" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <div class="bg-space">
+    <div class="bg-points" id="parallaxPoints"></div>
+  </div>
+
+  <div class="scroll-wrapper" id="mainWrapper">
+
+    <section id="profile">
+      <div class="section-content visible profile-block">
+        <div class="avatar" id="magneticAvatar"></div>
+        <div class="profile-text">
+          <h1 id="typingName"><span class="typing-cursor"></span></h1>
+          <div class="profile-desc">
+            <p data-ru="Привет, хз чем заниматся хочу в жизни но учусь быть фулл стаком" data-en="Hi, I don't know what I want to do with my life, but I'm learning to be a full stack.">Привет, хз чем заниматся хочу в жизни но учусь быть фулл стаком</p>
+            <p data-ru="Ну я хз шо писать уже" data-en="Well, I don’t know what to write anymore">Ну я хз шо писать уже</p>
+          </div>
+          <div class="status-badge">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="statusText" data-ru="Работаю" data-en="Working">Работаю</span>
+          </div>
+          <div class="hero-actions">
+            <a class="button-primary" href="#projects" onclick="goToSection(4);return false"><span data-ru="Мои проекты" data-en="My projects">Мои проекты</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+            <a class="button-tonal" href="#socials" onclick="goToSection(1);return false"><span data-ru="Связаться" data-en="Contact me">Связаться</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-hint" data-ru="Прокрути вниз" data-en="Scroll down">Прокрути вниз</div>
+    </section>
+
+    <section id="socials">
+      <div class="section-content">
+        <h2 class="page-title" data-ru="Связь" data-en="Contact">Связь</h2>
+        <div class="slider-viewport" data-slider="socials">
+          <div class="slider-track">
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span data-ru="Основное" data-en="Main">Основное</span>
+                <span style="font-size:11px;opacity:0.6"><span data-ru="Тяни влево" data-en="Swipe left">Тяни влево</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
+              <a href="https://t.me/guon220" target="_blank" class="premium-row">
+                <div class="row-left"><i class="fab fa-telegram icon-main"></i><span data-ru="Telegram личный" data-en="My Telegram">Telegram личный</span></div>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+              </a>
+              <a href="mailto:guon220@proton.me" target="_blank" class="premium-row">
+                <div class="row-left"><i class="fa fa-envelope icon-main"></i><span>Email</span></div>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+              </a>
+            </div>
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span style="font-size:11px;opacity:0.6" data-ru="← Назад" data-en="← Back">← Назад</span>
+                <span data-ru="Мои каналы" data-en="My channels">Мои каналы</span>
+              </div>
+              <a href="https://t.me/lalalaguon220" target="_blank" class="premium-row">
+                <div class="row-left"><i class="fab fa-telegram icon-main"></i><span>Life</span></div>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+              </a>
+              <a href="https://github.com/Guon220" target="_blank" class="premium-row">
+                <div class="row-left"><i class="fab fa-github icon-main"></i><span data-ru="GitHub" data-en="GitHub">GitHub</span></div>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+              </a>
+              <a href="https://www.tiktok.com/@guon220" target="_blank" class="premium-row">
+                <div class="row-left"><i class="fab fa-tiktok icon-main"></i><span>TikTok</span></div>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="slide-dots">
+          <span class="active"></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="music">
+      <div class="section-content">
+        <h2 class="page-title" data-ru="Музыка" data-en="Music">Музыка</h2>
+
+        <div class="slider-viewport" data-slider="music">
+          <div class="slider-track">
+
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span data-ru="Сейчас играет" data-en="Now playing">Сейчас играет</span>
+                <span style="font-size:11px;opacity:0.6"><span data-ru="Тяни влево" data-en="Swipe left">Тяни влево</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
+              <div class="listenbrainz-card">
+                <div class="listenbrainz-art" id="listenbrainzArt"><i class="fas fa-music"></i></div>
+                <div class="listenbrainz-info">
+                  <div class="listenbrainz-status" id="listenbrainzStatus" aria-live="polite">
+                    <span class="status-dot" id="listenbrainzDot"></span>
+                    <span id="listenbrainzStatusText" data-ru="загрузка…" data-en="loading…">загрузка…</span>
+                  </div>
+                  <div class="listenbrainz-track" id="listenbrainzTrack">—</div>
+                  <div class="listenbrainz-artist" id="listenbrainzArtist">—</div>
+                  <div class="listenbrainz-eq" id="listenbrainzEq"><span></span><span></span><span></span><span></span></div>
+                </div>
+                <button class="listenbrainz-refresh" id="listenbrainzRefresh" title="Обновить" aria-label="Refresh">
+                  <i class="fas fa-arrows-rotate"></i>
+                </button>
+              </div>
+              <a class="listenbrainz-footer" id="listenbrainzFooterLink" href="https://listenbrainz.org/" target="_blank">
+                <i class="fas fa-wave-square"></i>
+                <span id="listenbrainzFooterText" data-ru="Профиль ListenBrainz" data-en="ListenBrainz profile">Профиль ListenBrainz</span>
+                <i class="fas fa-chevron-right arrow-icon"></i>
+              </a>
+            </div>
+
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span style="font-size:11px;opacity:0.6" data-ru="← Назад" data-en="← Back">← Назад</span>
+                <span data-ru="Статистика ListenBrainz" data-en="ListenBrainz stats">Статистика ListenBrainz</span>
+              </div>
+              <div class="info-list">
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-headphones"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Всего прослушано" data-en="Total scrobbles">Всего прослушано</div>
+                    <div class="stack-value" id="listenbrainzScrobbles">—</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-star"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Любимый исполнитель" data-en="Top artist">Любимый исполнитель</div>
+                    <div class="stack-value" id="listenbrainzTopArtist">—</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Уникальных записей" data-en="Unique recordings">Уникальных записей</div>
+                    <div class="stack-value" id="listenbrainzSince">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span style="font-size:11px;opacity:0.6" data-ru="← Назад" data-en="← Back">← Назад</span>
+                <span data-ru="Топ треков" data-en="Top tracks">Топ треков</span>
+              </div>
+              <div class="toptracks-list" id="listenbrainzTopTracks">
+                <div class="comments-loading" data-ru="загрузка…" data-en="loading…">загрузка…</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="slide-dots">
+          <span class="active"></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="section-content">
+        <h2 class="page-title" data-ru="Интересы" data-en="Interests">Интересы</h2>
+        <div class="interests-grid">
+
+          <div class="interest-flip" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+            <div class="interest-flip-inner">
+              <div class="interest-face front">
+                <div class="interest-icon"><i class="fa-solid fa-code"></i></div>
+                <div class="interest-label" data-ru="Разработка" data-en="Dev">Разработка</div>
+              </div>
+              <div class="interest-face back" data-ru="Чем занят, когда не занят ничем другим" data-en="What I'm doing when I'm not doing anything else">Чем занят, когда не занят ничем другим</div>
+            </div>
+          </div>
+
+          <div class="interest-flip" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+            <div class="interest-flip-inner">
+              <div class="interest-face front">
+                <div class="interest-icon"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="interest-label" data-ru="Игры" data-en="Gaming">Игры</div>
+              </div>
+              <div class="interest-face back" data-ru="Minecraft и CS2" data-en="Minecraft and CS2">Minecraft и CS2</div>
+            </div>
+          </div>
+
+          <div class="interest-flip" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+            <div class="interest-flip-inner">
+              <div class="interest-face front">
+                <div class="interest-icon"><i class="fa-solid fa-music"></i></div>
+                <div class="interest-label" data-ru="Музыка" data-en="Music">Музыка</div>
+              </div>
+              <div class="interest-face back" data-ru="Играет почти всегда, когда я что-то пишу" data-en="Playing almost any time I'm coding">Играет почти всегда, когда я что-то пишу</div>
+            </div>
+          </div>
+
+          <div class="interest-flip" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+            <div class="interest-flip-inner">
+              <div class="interest-face front">
+                <div class="interest-icon"><i class="fa-solid fa-moon"></i></div>
+                <div class="interest-label" data-ru="Ночной кодинг" data-en="Night coding">Ночной кодинг</div>
+              </div>
+              <div class="interest-face back" data-ru="Лучшие идеи приходят почему-то ночью" data-en="The best ideas show up at night, for some reason">Лучшие идеи приходят почему-то ночью</div>
+            </div>
+          </div>
+
+          <div class="interest-flip" role="button" tabindex="0" onclick="this.classList.toggle('flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+            <div class="interest-flip-inner">
+              <div class="interest-face front">
+                <div class="interest-icon"><i class="fa-solid fa-cat"></i></div>
+                <div class="interest-label" data-ru="Котики" data-en="Cats">Котики</div>
+              </div>
+              <div class="interest-face back" data-ru="Просто люблю котиков" data-en="Love cats">Просто люблю котиков</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-content">
+        <h2 class="page-title" data-ru="Разработка" data-en="Projects">Разработка</h2>
+        <div class="projects-grid">
+
+          <a href="https://guon220.pages.dev/" class="project-card">
+            <div class="project-status" data-ru="Готово" data-en="Shipped">Готово</div>
+            <div class="project-header">
+              <div class="project-logo"><i class="fas fa-globe"></i></div>
+              <i class="fas fa-arrow-up-right-from-square arrow-icon"></i>
+            </div>
+            <div class="project-meta">
+              <h3 data-ru="Этот сайт" data-en="This site">Этот сайт</h3>
+              <p data-ru="Портфолио" data-en="Portfolio">Портфолио</p>
+              <div class="project-stack"><span>HTML</span><span>CSS</span><span>JS</span></div>
+            </div>
+          </a>
+          <a href="https://t.me/cakes_market_bot" class="project-card">
+            <div class="project-status" data-ru="Готово" data-en="Shipped">Готово</div>
+            <div class="project-header">
+              <div class="project-logo">
+                <img src="https://i.ibb.co/MDqtk7v7/photo-2026-09-05-12-02-24.jpg" alt="Cakes Market Logo">
+              </div>
+              <i class="fas fa-arrow-up-right-from-square arrow-icon"></i>
+            </div>
+            <div class="project-meta">
+              <h3 data-ru="Cakes market" data-en="Cakes market">Cakes market</h3>
+              <p data-ru="Маркет по продаже прокси, почт и временных почт, одноразовых SMS и аккаунтов!" data-en="A marketplace for proxies, emails, temporary emails, disposable SMS, and accounts!">Маркет по продаже прокси, почт и временных почт, одноразовых SMS и аккаунтов!</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-content">
+        <h2 class="page-title" data-ru="Обо мне" data-en="About">Обо мне</h2>
+
+        <div class="slider-viewport" data-slider="about">
+          <div class="slider-track">
+
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span data-ru="Личное" data-en="Personal">Личное</span>
+                <span style="font-size:11px;opacity:0.6"><span data-ru="Тяни влево" data-en="Swipe left">Тяни влево</span> <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+              </div>
+              <div class="info-list">
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-at"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Никнейм" data-en="Nickname">Никнейм</div>
+                    <div class="stack-value">guon220</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-cake-candles"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Возраст" data-en="Age">Возраст</div>
+                    <div class="stack-value" data-ru="14 лет" data-en="14 y.o.">14 лет</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-location-dot"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Локация" data-en="Location">Локация</div>
+                    <div class="stack-value" data-ru="Украина" data-en="Ukraine">Украина</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="slider-slide">
+              <div class="slide-subtitle">
+                <span style="font-size:11px;opacity:0.6" data-ru="← Назад" data-en="← Back">← Назад</span>
+                <span data-ru="Техника" data-en="Tech">Техника</span>
+              </div>
+              <div class="stack-grid">
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-brands fa-windows"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="ОС" data-en="OS">ОС</div>
+                    <div class="stack-value">Windows 11</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-microchip"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="GPU" data-en="GPU">GPU</div>
+                    <div class="stack-value">NVIDIA GeForce MX130 (2 ГБ) и Intel(R) UHD Graphics 620 (128 МБ)</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-microchip"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="CPU" data-en="CPU">CPU</div>
+                    <div class="stack-value">Intel(R) Core(TM) i5-8265U</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-memory"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="RAM" data-en="RAM">RAM</div>
+                    <div class="stack-value">8,00 GB DDR4</div>
+                  </div>
+                </div>
+                <div class="stack-card">
+                  <div class="stack-icon"><i class="fa-solid fa-hard-drive"></i></div>
+                  <div>
+                    <div class="stack-label" data-ru="Диск" data-en="Disk">Диск</div>
+                    <div class="stack-value">KINGSTON SNV2S1000G 1TB</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+      
+          </div>
+        </div>
+        <div class="slide-dots">
+          <span class="active"></span>
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="comments">
+      <div class="section-content">
+        <h2 class="page-title" data-ru="Комментарии" data-en="Comments">Комментарии</h2>
+        <div class="comments-wrap">
+          <form class="comment-form" id="commentForm">
+            <input type="text" id="commentName" maxlength="40" data-ru-ph="Имя (необязательно)" data-en-ph="Name (optional)" placeholder="Имя (необязательно)">
+            <textarea id="commentMsg" maxlength="400" required data-ru-ph="Напиши что-нибудь..." data-en-ph="Write something..." placeholder="Напиши что-нибудь..."></textarea>
+            <div class="comment-form-row">
+              <span class="comment-hint" id="commentHint"></span>
+              <button type="submit" class="comment-submit" id="commentSubmit" data-ru="Отправить" data-en="Send">Отправить</button>
+            </div>
+          </form>
+          <div class="comments-list" id="commentsList">
+            <div class="comments-loading" data-ru="загрузка…" data-en="loading…">загрузка…</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="updated-label" id="updatedLabel"></div>
+
+  <script>
+    const d = new Date();
+    const monthsRu = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+    const monthsEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function setUpdated(lang) {
+      document.getElementById('updatedLabel').textContent = lang === 'ru'
+        ? `${d.getDate()} ${monthsRu[d.getMonth()]} ${d.getFullYear()}`
+        : `${monthsEn[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+    }
+
+    function applyTheme(theme) {
+      const body = document.body;
+      const icon = document.getElementById('themeIcon');
+      body.classList.add('theme-transitioning');
+      body.classList.remove('theme-ready');
+      requestAnimationFrame(() => {
+        if (theme === 'light') { body.classList.add('light-theme'); if (icon) icon.className = 'fas fa-sun'; }
+        else                   { body.classList.remove('light-theme'); if (icon) icon.className = 'fas fa-moon'; }
+        requestAnimationFrame(() => {
+          body.classList.remove('theme-transitioning');
+          body.classList.add('theme-ready');
+        });
+      });
+    }
+
+    function toggleTheme() {
+      const isLight = document.body.classList.contains('light-theme');
+      const next = isLight ? 'dark' : 'light';
+      localStorage.setItem('theme', next);
+      applyTheme(next);
+    }
+
+    (function() {
+      const saved = localStorage.getItem('theme');
+      if (saved) { applyTheme(saved); return; }
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) applyTheme('light');
+    })();
+
+    let currentLang = localStorage.getItem('lang') || 'ru';
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.setAttribute('data-lang', lang);
+      document.getElementById('langBtn').textContent = lang === 'ru' ? 'EN' : 'RU';
+      document.querySelectorAll('[data-ru]').forEach(el => {
+        el.textContent = lang === 'ru' ? el.dataset.ru : el.dataset.en;
+      });
+      document.querySelectorAll('[data-ru-ph]').forEach(el => {
+        el.placeholder = lang === 'ru' ? el.dataset.ruPh : el.dataset.enPh;
+      });
+      setUpdated(lang);
+    }
+
+    function toggleLang() {
+      const next = currentLang === 'ru' ? 'en' : 'ru';
+      localStorage.setItem('lang', next);
+      applyLang(next);
+      if (typeof loadListenBrainzAll === 'function') loadListenBrainzAll();
+    }
+
+    applyLang(currentLang);
+
+    const nameEl = document.getElementById('typingName');
+    const fullName = 'guon220';
+    let charIdx = 0;
+    function typeName() {
+      if (charIdx <= fullName.length) {
+        nameEl.innerHTML = fullName.slice(0, charIdx) + '<span class="typing-cursor"></span>';
+        charIdx++;
+        setTimeout(typeName, charIdx <= fullName.length ? 120 : 800);
+      } else {
+        setTimeout(() => { nameEl.innerHTML = fullName; }, 800);
+      }
+    }
+    setTimeout(typeName, 400);
+
+    const wrapper      = document.getElementById('mainWrapper');
+    const parallaxPts  = document.getElementById('parallaxPoints');
+    const contents     = document.querySelectorAll('.section-content');
+    const navDots      = document.querySelectorAll('#asideNav a');
+
+    let currentIdx = 0, isTransitioning = false;
+    const totalSections = contents.length;
+
+    function goToSection(index) {
+      if (index < 0 || index >= totalSections) return;
+      isTransitioning = true;
+      currentIdx = index;
+      wrapper.style.transform     = `translateY(-${currentIdx * 100}vh)`;
+      parallaxPts.style.transform = `translateY(${currentIdx * 8}vh)`;
+      navDots.forEach((dot) => dot.classList.toggle('active', Number(dot.dataset.section) === currentIdx));
+      contents.forEach((c, i)   => c.classList.toggle('visible', i === currentIdx));
+      setTimeout(() => { isTransitioning = false; }, 680);
+    }
+    const SLIDER_SECTIONS = { 1: 'socials', 2: 'music', 5: 'about' };
+
+    window.addEventListener('wheel', (e) => {
+      if (isTransitioning || Math.abs(e.deltaY) <= 25) return;
+      const innerScroller = e.target.closest('.comments-list, .section-content');
+      if (innerScroller && innerScroller.scrollHeight > innerScroller.clientHeight + 2) {
+        const canScrollDown = e.deltaY > 0 && innerScroller.scrollTop + innerScroller.clientHeight < innerScroller.scrollHeight - 2;
+        const canScrollUp = e.deltaY < 0 && innerScroller.scrollTop > 2;
+        if (canScrollDown || canScrollUp) return;
+      }
+
+      if (e.deltaY > 0) goToSection(currentIdx + 1);
+      else goToSection(currentIdx - 1);
+    }, { passive: true });
+
+    let tsX = 0, tsY = 0, touchStartTarget = null;
+    window.addEventListener('touchstart', (e) => {
+      if (!e.touches.length) return;
+      tsX = e.touches[0].clientX;
+      tsY = e.touches[0].clientY;
+      touchStartTarget = e.target;
+    }, { passive: true });
+    window.addEventListener('touchend', (e) => {
+      if (isTransitioning || !e.changedTouches.length) return;
+      const origin = touchStartTarget;
+      touchStartTarget = null;
+      const innerScroller = origin && origin.closest ? origin.closest('.comments-list, .section-content') : null;
+      if (innerScroller && innerScroller.scrollHeight > innerScroller.clientHeight + 2) return;
+      const diffX = tsX - e.changedTouches[0].clientX;
+      const diffY = tsY - e.changedTouches[0].clientY;
+      if (Math.abs(diffY) > Math.abs(diffX) && Math.abs(diffY) > 40) {
+        if (diffY > 0) goToSection(currentIdx + 1);
+        else goToSection(currentIdx - 1);
+      }
+    }, { passive: true });
+
+    
+    function createSlider(viewport) {
+      const track = viewport.querySelector('.slider-track');
+      const dotsWrap = viewport.parentElement.querySelector('.slide-dots');
+      const dots = dotsWrap ? Array.from(dotsWrap.children) : [];
+      const count = track.children.length;
+
+      let current = 0, dragging = false, dragMoved = false, startX = 0, dragDelta = 0, vw = 0;
+
+      function render(animate) {
+        vw = viewport.getBoundingClientRect().width;
+        track.style.transition = animate ? '' : 'none';
+        track.style.transform = `translateX(${-current * vw}px)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(count - 1, idx));
+        render(true);
+      }
+
+      function getX(e) { return e.touches ? e.touches[0].clientX : e.clientX; }
+
+      function dragStart(e) {
+        dragging = true; dragMoved = false; dragDelta = 0;
+        startX = getX(e);
+        vw = viewport.getBoundingClientRect().width;
+        track.style.transition = 'none';
+        viewport.classList.add('dragging');
+      }
+      function dragMove(e) {
+        if (!dragging) return;
+        dragDelta = getX(e) - startX;
+        if (Math.abs(dragDelta) > 8) dragMoved = true;
+        let resist = 1;
+        if ((current === 0 && dragDelta > 0) || (current === count - 1 && dragDelta < 0)) resist = 0.35;
+        track.style.transform = `translateX(${-current * vw + dragDelta * resist}px)`;
+      }
+      function dragEnd() {
+        if (!dragging) return;
+        dragging = false;
+        viewport.classList.remove('dragging');
+        const threshold = vw * 0.18;
+        if (Math.abs(dragDelta) > threshold) {
+          current = dragDelta < 0 ? Math.min(count - 1, current + 1) : Math.max(0, current - 1);
+        }
+        dragDelta = 0;
+        render(true);
+      }
+
+      viewport.addEventListener('mousedown', dragStart);
+      viewport.addEventListener('touchstart', dragStart, { passive: true });
+      window.addEventListener('mousemove', dragMove);
+      viewport.addEventListener('touchmove', dragMove, { passive: true });
+      window.addEventListener('mouseup', dragEnd);
+      viewport.addEventListener('touchend', dragEnd);
+      viewport.querySelectorAll('a').forEach(l => l.addEventListener('click', (e) => { if (dragMoved) e.preventDefault(); }));
+      dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+
+      window.addEventListener('resize', () => render(false));
+      render(false);
+
+      return { goTo, get current() { return current; } };
+    }
+
+    const sliders = {};
+    document.querySelectorAll('.slider-viewport[data-slider]').forEach(vp => {
+      sliders[vp.dataset.slider] = createSlider(vp);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (isTransitioning) return;
+      const active = e.target;
+      if (active && (active.matches('input, textarea, select, [contenteditable="true"]'))) return;
+      if (e.key === 'ArrowDown')  goToSection(currentIdx + 1);
+      if (e.key === 'ArrowUp')    goToSection(currentIdx - 1);
+      const key = SLIDER_SECTIONS[currentIdx];
+      if (key && sliders[key]) {
+        if (e.key === 'ArrowRight') sliders[key].goTo(sliders[key].current + 1);
+        if (e.key === 'ArrowLeft')  sliders[key].goTo(sliders[key].current - 1);
+      }
+    });
+
+    const avatar = document.getElementById('magneticAvatar');
+    if (avatar) {
+      avatar.parentElement.addEventListener('mousemove', (e) => {
+        const r = avatar.getBoundingClientRect();
+        avatar.style.transform = `translate(${(e.clientX-(r.left+r.width/2))*0.12}px,${(e.clientY-(r.top+r.height/2))*0.12}px) scale(1.03)`;
+      });
+      avatar.parentElement.addEventListener('mouseleave', () => { avatar.style.transform = 'translate(0,0) scale(1)'; });
+    }
+
+    
+    const LISTENBRAINZ_USER = 'guon220';
+    const LISTENBRAINZ_API = '/api/listenbrainz';
+
+    const listenbrainzArt = document.getElementById('listenbrainzArt');
+    const listenbrainzStatus = document.getElementById('listenbrainzStatus');
+    const listenbrainzStatusText = document.getElementById('listenbrainzStatusText');
+    const listenbrainzTrack = document.getElementById('listenbrainzTrack');
+    const listenbrainzArtist = document.getElementById('listenbrainzArtist');
+    const listenbrainzRefresh = document.getElementById('listenbrainzRefresh');
+    const listenbrainzFooterLink = document.getElementById('listenbrainzFooterLink');
+    const listenbrainzScrobbles = document.getElementById('listenbrainzScrobbles');
+    const listenbrainzTopArtist = document.getElementById('listenbrainzTopArtist');
+    const listenbrainzSince = document.getElementById('listenbrainzSince');
+    const listenbrainzTopTracks = document.getElementById('listenbrainzTopTracks');
+
+    let listenBrainzNowPlayingInFlight = false;
+    let listenBrainzFullLoadInFlight = false;
+
+    if (listenbrainzFooterLink) {
+      listenbrainzFooterLink.href = `https://listenbrainz.org/user/${encodeURIComponent(LISTENBRAINZ_USER)}/`;
+    }
+
+    async function listenBrainzRequest(path) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch(`${LISTENBRAINZ_API}${path}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        if (response.status === 204) return null;
+        if (!response.ok) {
+          const detail = await response.text().catch(() => '');
+          throw new Error(`ListenBrainz API ${response.status}${detail ? `: ${detail.slice(0, 160)}` : ''}`);
+        }
+        return await response.json();
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    function setListenBrainzArtwork(listen) {
+      const metadata = listen?.track_metadata || {};
+      const info = metadata.additional_info || {};
+      const mapping = metadata.mbid_mapping || {};
+      const releaseMbid = info.release_mbid || info.caa_release_mbid || mapping.release_mbid;
+      const releaseGroupMbid = info.release_group_mbid || mapping.release_group_mbid;
+      const directArt = info.art_url || info.cover_art_url;
+      let art = '';
+
+      try {
+        if (directArt) {
+          const parsed = new URL(directArt);
+          if (parsed.protocol === 'https:') art = parsed.href;
+        } else if (releaseMbid) {
+          art = `https://coverartarchive.org/release/${encodeURIComponent(releaseMbid)}/front-250`;
+        } else if (releaseGroupMbid) {
+          art = `https://coverartarchive.org/release-group/${encodeURIComponent(releaseGroupMbid)}/front-250`;
+        }
+      } catch (_) {
+        art = '';
+      }
+
+      if (art) {
+        listenbrainzArt.style.backgroundImage = `url("${art.replace(/["\\]/g, '')}")`;
+        listenbrainzArt.innerHTML = '';
+      } else {
+        listenbrainzArt.style.backgroundImage = '';
+        listenbrainzArt.innerHTML = '<i class="fas fa-music" aria-hidden="true"></i>';
+      }
+    }
+
+    async function loadListenBrainzNowPlaying() {
+      if (listenBrainzNowPlayingInFlight) return;
+      listenBrainzNowPlayingInFlight = true;
+      try {
+        let data = null;
+        let listen = null;
+        let isPlaying = false;
+
+        try {
+          data = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/playing-now`);
+          listen = data?.payload?.listens?.[0] || null;
+          isPlaying = data?.payload?.playing_now === true || listen?.playing_now === true;
+        } catch (liveError) {
+          console.warn('ListenBrainz playing-now endpoint unavailable; using recent listen.', liveError);
+        }
+
+        if (!listen) {
+          const recent = await listenBrainzRequest(`/user/${encodeURIComponent(LISTENBRAINZ_USER)}/listens?count=1`);
+          listen = recent?.payload?.listens?.[0] || null;
+          isPlaying = false;
+        }
+
+        const metadata = listen?.track_metadata;
+        if (!metadata) {
+          listenbrainzStatusText.textContent = currentLang === 'ru' ? 'нет данных' : 'no data';
+          listenbrainzTrack.textContent = '—';
+          listenbrainzArtist.textContent = '';
+          listenbrainzStatus.classList.remove('playing');
+          setListenBrainzArtwork(null);
+          return;
+        }
+
+        listenbrainzTrack.textContent = metadata.track_name || '—';
+        listenbrainzArtist.textContent = metadata.artist_name || '';
+        listenbrainzStatus.classList.toggle('playing', isPlaying);
+        listenbrainzStatusText.textContent = isPlaying
+          ? (currentLang === 'ru' ? 'сейчас играет' : 'now playing')
+          : (currentLang === 'ru' ? 'последний трек' : 'last played');
+        setListenBrainzArtwork(listen);
+      } catch (err) {
+        listenbrainzStatusText.textContent = currentLang === 'ru' ? 'не удалось загрузить' : 'could not load';
+        console.error('ListenBrainz now-playing error:', err);
+      } finally {
+        listenBrainzNowPlayingInFlight = false;
+      }
+    }
+
+    function renderListenBrainzTopTracks(tracks) {
+      if (!listenbrainzTopTracks) return;
+      if (!tracks.length) {
+        listenbrainzTopTracks.innerHTML = `<div class="comments-empty">${currentLang === 'ru' ? 'Пока нет данных' : 'No data yet'}</div>`;
+        return;
+      }
+
+      listenbrainzTopTracks.innerHTML = tracks.map((track, index) => `
+        <div class="toptrack-row">
+          <span class="toptrack-rank">${index + 1}</span>
+          <div class="toptrack-info">
+            <div class="toptrack-name">${escapeHtml(track.track_name || '—')}</div>
+            <div class="toptrack-artist">${escapeHtml(track.artist_name || '')}</div>
+          </div>
+          <span class="toptrack-plays">${Number(track.listen_count || 0).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US')} ${currentLang === 'ru' ? 'прослуш.' : 'plays'}</span>
+        </div>
+      `).join('');
+    }
+
+    async function loadListenBrainzStats() {
+      if (!listenbrainzScrobbles) return;
+      try {
+        const user = encodeURIComponent(LISTENBRAINZ_USER);
+        const [countData, artistsData, recordingsData] = await Promise.all([
+          listenBrainzRequest(`/user/${user}/listen-count`),
+          listenBrainzRequest(`/stats/user/${user}/artists?range=all_time&count=1`),
+          listenBrainzRequest(`/stats/user/${user}/recordings?range=all_time&count=5`)
+        ]);
+
+        const count = countData?.payload?.count;
+        const topArtist = artistsData?.payload?.artists?.[0];
+        const uniqueRecordings = recordingsData?.payload?.total_recording_count;
+        const locale = currentLang === 'ru' ? 'ru-RU' : 'en-US';
+
+        listenbrainzScrobbles.textContent = Number.isFinite(Number(count)) && count !== null
+          ? Number(count).toLocaleString(locale) : '—';
+        listenbrainzTopArtist.textContent = topArtist?.artist_name || '—';
+        listenbrainzSince.textContent = Number.isFinite(Number(uniqueRecordings)) && uniqueRecordings !== null
+          ? Number(uniqueRecordings).toLocaleString(locale) : '—';
+        renderListenBrainzTopTracks(recordingsData?.payload?.recordings || []);
+      } catch (err) {
+        console.error('ListenBrainz stats error:', err);
+        const errorText = currentLang === 'ru' ? 'недоступно' : 'unavailable';
+        listenbrainzScrobbles.textContent = errorText;
+        listenbrainzTopArtist.textContent = errorText;
+        listenbrainzSince.textContent = errorText;
+        if (listenbrainzTopTracks) {
+          listenbrainzTopTracks.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'Не удалось загрузить статистику' : 'Could not load statistics'}</div>`;
+        }
+      }
+    }
+
+    async function loadListenBrainzAll() {
+      if (listenBrainzFullLoadInFlight) return;
+      listenBrainzFullLoadInFlight = true;
+      if (listenbrainzRefresh) listenbrainzRefresh.disabled = true;
+      try {
+        await Promise.allSettled([loadListenBrainzNowPlaying(), loadListenBrainzStats()]);
+      } finally {
+        listenBrainzFullLoadInFlight = false;
+        if (listenbrainzRefresh) listenbrainzRefresh.disabled = false;
+      }
+    }
+
+    if (listenbrainzRefresh) {
+      listenbrainzRefresh.addEventListener('click', () => {
+        listenbrainzRefresh.classList.remove('spinning');
+        void listenbrainzRefresh.offsetWidth;
+        listenbrainzRefresh.classList.add('spinning');
+        loadListenBrainzAll();
+      });
+    }
+
+    loadListenBrainzAll();
+    setInterval(() => {
+      if (!document.hidden) loadListenBrainzNowPlaying();
+    }, 30000);
+
+    
+    const SUPABASE_URL = 'https://eyohdmwrmmkxturvbduk.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5b2hkbXdybW1reHR1cnZiZHVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2ODg5ODAsImV4cCI6MjA5ODI2NDk4MH0.4GeuC79Z-hU8DZC-7tyzBhF2UZStLRSrbXShOOIrydY';
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    const commentsList   = document.getElementById('commentsList');
+    const commentForm    = document.getElementById('commentForm');
+    const commentName    = document.getElementById('commentName');
+    const commentMsg     = document.getElementById('commentMsg');
+    const commentSubmit  = document.getElementById('commentSubmit');
+    const commentHint    = document.getElementById('commentHint');
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+    }
+
+    function fmtCommentTime(iso) {
+      try {
+        const dt = new Date(iso);
+        if (Number.isNaN(dt.getTime())) return '';
+        return dt.toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+      } catch { return ''; }
+    }
+
+    function renderComments(rows) {
+      if (!rows.length) {
+        commentsList.innerHTML = `<div class="comments-empty" data-ru="Пока пусто — будь первым" data-en="Nothing yet — be the first">${currentLang === 'ru' ? 'Пока пусто — будь первым' : 'Nothing yet — be the first'}</div>`;
+        return;
+      }
+      commentsList.innerHTML = rows.map((c, i) => `
+        <div class="comment-item" style="animation-delay:${Math.min(i, 8) * 0.05}s">
+          <div class="comment-top">
+            <span class="comment-name">${escapeHtml(c.name || (currentLang === 'ru' ? 'Анон' : 'Anon'))}</span>
+            <span class="comment-time">${fmtCommentTime(c.created_at)}</span>
+          </div>
+          <div class="comment-msg">${escapeHtml(c.message)}</div>
+        </div>
+      `).join('');
+    }
+
+    async function loadComments() {
+      if (!commentsList) return;
+      if (!sb) {
+        commentsList.innerHTML = '<div class="comments-error">Supabase SDK не загрузился</div>';
+        return;
+      }
+      try {
+        const { data, error } = await sb
+          .from('comments')
+          .select('name, message, created_at')
+          .order('created_at', { ascending: false })
+          .limit(100);
+
+        if (error) {
+          commentsList.innerHTML = `<div class="comments-error">ошибка загрузки: ${escapeHtml(error.message)}</div>`;
+          return;
+        }
+        renderComments(data || []);
+      } catch (err) {
+        console.error('Comments loading error:', err);
+        commentsList.innerHTML = `<div class="comments-error">${currentLang === 'ru' ? 'Не удалось загрузить комментарии' : 'Could not load comments'}</div>`;
+      }
+    }
+
+    if (commentForm) {
+      commentForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const message = commentMsg.value.trim();
+        if (!message || !sb) return;
+
+        commentSubmit.disabled = true;
+        commentHint.textContent = currentLang === 'ru' ? 'отправка…' : 'sending…';
+        const userName = commentName.value.trim() || (currentLang === 'ru' ? 'Анон' : 'Anonymous');
+
+        try {
+          const { error } = await sb.from('comments').insert({
+            name: userName,
+            message: message.slice(0, 400)
+          });
+
+          if (error) throw error;
+          commentMsg.value = '';
+          commentHint.textContent = currentLang === 'ru' ? 'отправлено' : 'sent';
+          await loadComments();
+        } catch (err) {
+          commentHint.textContent = currentLang === 'ru' ? 'ошибка отправки' : 'failed to send';
+          console.error('Comment submission error:', err);
+        } finally {
+          commentSubmit.disabled = false;
+        }
+      });
+    }
+
+    loadComments();
+  </script>
+</body>
+</html>
