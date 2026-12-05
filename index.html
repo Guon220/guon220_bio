@@ -31,7 +31,7 @@
   if (hue) document.documentElement.style.setProperty('--h', hue);
   var motion;
   try { motion = localStorage.getItem('motion'); } catch (e) {}
-  if (motion !== 'on' && motion !== 'off') motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+  if (motion !== 'off') motion = 'on';
   document.documentElement.dataset.motion = motion;
 })();
 </script>
@@ -87,8 +87,7 @@
   --error: oklch(50% .18 27);
   --success: oklch(50% .12 155);
 }
-:root[data-theme="light"] :is(.card:not(.alt, .now, .top-artist, .clock), .item, .nav, .topbar.scrolled) { box-shadow: 0 1px 2px rgb(0 0 0 / .07), 0 1px 3px 1px rgb(0 0 0 / .04); }
-:root[data-theme="light"] .blob { opacity: .5; }
+:root[data-theme="light"] :is(.card:not(.alt, .now, .top-artist, .clock), .item, .nav, .topbar) { box-shadow: 0 1px 2px rgb(0 0 0 / .07), 0 1px 3px 1px rgb(0 0 0 / .04); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 body {
@@ -129,12 +128,19 @@ img { display: block; max-width: 100%; }
 
 .backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .blob { position: absolute; opacity: .35; animation: spin 90s linear infinite; }
-.blob.one { width: 520px; height: 520px; top: -180px; right: -140px; background: var(--surface-highest); }
-.blob.two { width: 420px; height: 420px; bottom: -170px; left: -90px; background: var(--secondary-container); animation-direction: reverse; opacity: .22; }
+.blob.one { width: 60vmax; height: 60vmax; top: -21vmax; right: -16vmax; background: var(--surface-highest); }
+.blob.two { width: 49vmax; height: 49vmax; bottom: -20vmax; left: -11vmax; background: var(--secondary-container); animation-direction: reverse; opacity: .22; }
+.blob.three, .blob.four, .blob.five { display: none; }
+:root[data-theme="light"] .blob { display: block; opacity: 1; animation-duration: 45s; }
+:root[data-theme="light"] .blob.one { background: var(--primary-container); }
+:root[data-theme="light"] .blob.two { background: var(--secondary-container); }
+.blob.three { width: 30vmax; height: 30vmax; top: 22%; left: 30%; background: var(--tertiary-container); }
+.blob.four { width: 22vmax; height: 22vmax; top: -6vmax; left: 4%; background: var(--secondary-container); animation-direction: reverse; }
+.blob.five { width: 28vmax; height: 28vmax; bottom: -8vmax; right: 16%; background: var(--primary-container); }
+:root[data-theme="light"] :is(.blob.three, .blob.four, .blob.five) { opacity: .7; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.topbar { position: fixed; inset: 0 0 auto 96px; height: 64px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; transition: background-color .25s; }
-.topbar.scrolled { background: var(--surface-container); }
+.topbar { position: fixed; inset: 0 0 auto 96px; height: 64px; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 24px; background: var(--surface-container); box-shadow: 0 1px 3px rgb(0 0 0 / .1); }
 .brand { font-size: 22px; font-weight: 800; letter-spacing: -.3px; }
 .brand b { color: var(--primary); }
 .actions { display: flex; gap: 4px; position: relative; }
@@ -163,7 +169,7 @@ section { padding: 56px 0 24px; }
 .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
 h2 { font-size: clamp(34px, 5vw, 52px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
 h3 { font-size: 20px; font-weight: 700; line-height: 1.3; }
-.card { background: var(--surface-container); border-radius: 28px; padding: 24px; min-width: 0; }
+.card { background: var(--surface-container); border-radius: 28px; padding: 20px; min-width: 0; }
 
 .hero { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 40px; padding: 32px 0; }
 .status { display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px; background: var(--tertiary-container); color: var(--on-tertiary-container); font-size: 14px; font-weight: 600; }
@@ -224,7 +230,8 @@ a.project.alt:hover { background: var(--primary-container); }
 .chip { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--outline-variant); font-size: 13px; font-weight: 500; }
 .badge { padding: 4px 12px; border-radius: 999px; background: var(--tertiary-container); color: var(--on-tertiary-container); font-size: 12px; font-weight: 700; margin-left: auto; }
 
-.now { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; background: var(--primary-container); color: var(--on-primary-container); }
+.now { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px; background: var(--primary-container); color: var(--on-primary-container); }
+.now .icon-btn { grid-column: 1 / -1; width: 100%; }
 .art { position: relative; width: 120px; height: 120px; border-radius: 24px; overflow: hidden; display: grid; place-items: center; background: var(--surface-highest); color: var(--primary); }
 .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .art .ms { font-size: 40px; }
@@ -318,11 +325,8 @@ footer a { text-decoration: underline; }
   .nav { top: auto; right: 0; width: auto; height: calc(80px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); flex-direction: row; justify-content: space-around; gap: 0; }
   .nav a { width: auto; flex: 1; min-width: 0; }
   .projects { grid-template-columns: 1fr; gap: 52px; }
-  .now { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px; }
-  .now .icon-btn { grid-column: 1 / -1; width: 100%; }
   .art { width: 88px; height: 88px; }
   .now-track { font-size: 19px; }
-  .card { padding: 20px; }
   .to-top { bottom: calc(96px + env(safe-area-inset-bottom)); right: 16px; }
   .snackbar { bottom: calc(96px + env(safe-area-inset-bottom)); }
   h1 { letter-spacing: -2px; }
@@ -336,9 +340,6 @@ footer a { text-decoration: underline; }
 :root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
 :root[data-motion="off"] .reveal { opacity: 1; transform: none; }
 :root[data-motion="off"] .ripple { display: none; }
-@media (min-width: 701px) {
-  :root[data-theme="light"] .backdrop { display: none; }
-}
 </style>
 </head>
 <body>
@@ -346,6 +347,9 @@ footer a { text-decoration: underline; }
 <div class="backdrop" aria-hidden="true">
   <div class="blob one" data-shape="9,0.14"></div>
   <div class="blob two" data-shape="6,0.18"></div>
+  <div class="blob three" data-shape="4,0.2"></div>
+  <div class="blob four" data-shape="12,0.1"></div>
+  <div class="blob five" data-shape="8,0.14"></div>
 </div>
 
 <header class="topbar" id="topbar">
