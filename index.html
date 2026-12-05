@@ -125,8 +125,8 @@ img { display: block; max-width: 100%; }
 .ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: .14; transform: scale(0); animation: ripple .6s var(--ease) forwards; pointer-events: none; z-index: -1; }
 @keyframes ripple { to { transform: scale(1); opacity: 0; } }
 
-.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.blob { position: absolute; opacity: .35; animation: spin 90s linear infinite; }
+.backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; contain: strict; }
+.blob { position: absolute; opacity: .35; animation: spin 90s linear infinite; will-change: transform; backface-visibility: hidden; }
 .blob.one { width: 60vmax; height: 60vmax; top: -21vmax; right: -16vmax; background: var(--surface-highest); }
 .blob.two { width: 49vmax; height: 49vmax; bottom: -20vmax; left: -11vmax; background: var(--secondary-container); animation-direction: reverse; opacity: .22; }
 .blob.three, .blob.four, .blob.five { display: none; }
@@ -191,9 +191,10 @@ h1 span:nth-child(n+5) { color: var(--primary); }
 .cat-main { position: absolute; inset: 0; background: var(--primary-container); transition: clip-path .6s var(--spring), transform .6s var(--spring); }
 .cat-main img { width: 100%; height: 100%; object-fit: cover; }
 .cat-main:active { transform: scale(.96); }
+.hero.paused *, .playing.paused .eq i { animation-play-state: paused !important; }
 .cat-main img { animation: breathe 5s ease-in-out infinite; transform-origin: 50% 80%; }
 @keyframes breathe { 50% { transform: scale(1.06); } }
-.stage { transition: transform .4s var(--ease); }
+.stage { isolation: isolate; transition: transform .4s var(--ease); }
 .cat-main.petted { animation: squish .6s var(--spring); }
 @keyframes squish { 30% { transform: scale(1.08, .9); } 60% { transform: scale(.95, 1.06) rotate(-3deg); } }
 .heart { position: absolute; z-index: 3; pointer-events: none; color: var(--primary); font-variation-settings: 'FILL' 1; animation: heart 1.1s var(--ease) forwards; }
@@ -238,12 +239,12 @@ a.project.alt:hover { background: var(--primary-container); }
 .now-track { font-size: 26px; font-weight: 800; line-height: 1.2; margin-top: 4px; overflow-wrap: anywhere; }
 .now p { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .eq { display: flex; align-items: flex-end; gap: 4px; height: 18px; margin-top: 10px; }
-.eq i { width: 5px; height: 5px; border-radius: 3px; background: currentColor; }
+.eq i { width: 5px; height: 18px; border-radius: 3px; background: currentColor; transform: scaleY(.28); transform-origin: bottom; }
 .playing .eq i { animation: eq .6s ease-in-out infinite alternate; }
 .eq i:nth-child(2) { animation-delay: .2s !important; }
 .eq i:nth-child(3) { animation-delay: .35s !important; }
 .eq i:nth-child(4) { animation-delay: .1s !important; }
-@keyframes eq { to { height: 18px; } }
+@keyframes eq { to { transform: scaleY(1); } }
 .spinning .ms { animation: spin .8s linear infinite; }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
 .stat { padding: 20px; }
@@ -302,6 +303,7 @@ form { display: flex; flex-direction: column; gap: 16px; }
 
 footer { padding: 40px 0 32px; text-align: center; color: var(--on-surface-variant); font-size: 12px; }
 footer a { text-decoration: underline; }
+.credits a { margin-left: 8px; }
 .to-top { position: fixed; right: 20px; bottom: 20px; z-index: 35; width: 56px; height: 56px; border-radius: 16px; display: grid; place-items: center; background: var(--primary-container); color: var(--on-primary-container); box-shadow: 0 3px 8px rgb(0 0 0 / .25); transition: transform .35s var(--spring), opacity .2s, visibility .2s; }
 .to-top.off { transform: scale(.4); opacity: 0; visibility: hidden; }
 .snackbar { position: fixed; z-index: 60; left: 50%; bottom: 24px; transform: translate(-50%, 20px); padding: 14px 20px; border-radius: 8px; background: var(--inverse-surface); color: var(--inverse-on-surface); font-size: 14px; opacity: 0; visibility: hidden; transition: .25s var(--ease); width: max-content; max-width: calc(100vw - 32px); }
@@ -309,7 +311,7 @@ footer a { text-decoration: underline; }
 .reveal { opacity: 0; transform: translateY(32px); }
 .reveal.in { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .7s var(--spring); }
 
-@media all {
+@media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; text-align: center; align-content: center; gap: 28px; }
   .stage { order: -1; max-width: min(300px, 76vw); }
   .lead { margin: 0 auto; }
@@ -317,7 +319,7 @@ footer a { text-decoration: underline; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media all {
+@media (max-width: 700px) {
   html { scroll-padding-bottom: 80px; }
   .topbar { left: 0; padding: 0 12px 0 16px; }
   main { margin-left: 0; padding: 64px 16px calc(80px + env(safe-area-inset-bottom)); }
@@ -339,16 +341,10 @@ footer a { text-decoration: underline; }
 :root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
 :root[data-motion="off"] .reveal { opacity: 1; transform: none; }
 :root[data-motion="off"] .ripple { display: none; }
-.wrap { max-width: 960px; }
-.topbar { padding: 0 max(16px, calc(50% - 480px)); }
-.nav { justify-content: center; }
-.nav a { flex: 0 1 112px; }
-h1 { font-size: clamp(56px, 12vw, 80px); }
-h2 { font-size: clamp(34px, 8vw, 40px); }
 :root[data-theme="light"] { --lift: 0 0 0 1px rgb(40 30 60 / .13), 0 2px 5px rgb(40 30 60 / .18), 0 6px 16px rgb(40 30 60 / .09); }
 :root[data-theme="light"] :is(.card, .item, .btn, .icon-btn, .to-top, .status, .meow, .segmented, .chip, .comment, .empty, .photo, .logo, .avatar, .swatch, .field input, .field textarea) { box-shadow: var(--lift); }
 :root[data-theme="light"] :is(.nav, .topbar) { box-shadow: 0 0 0 1px rgb(40 30 60 / .1), 0 2px 8px rgb(40 30 60 / .16); }
-:root[data-theme="light"] .stage { filter: drop-shadow(0 4px 10px rgb(40 30 60 / .25)); }
+:root[data-theme="light"] .stage::before { content: ''; position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(closest-side, rgb(40 30 60 / .28) 72%, transparent); transform: translateY(4%); z-index: -1; }
 @media (min-width: 701px) {
   :root[data-theme="light"] { --surface: oklch(93.5% .016 var(--h)); --primary-container: oklch(87% .085 var(--h)); --secondary-container: oklch(88% .058 var(--h)); --tertiary-container: oklch(88% .08 calc(var(--h) + 60)); }
   :root[data-theme="light"] .blob { opacity: .9; }
@@ -556,9 +552,9 @@ h2 { font-size: clamp(34px, 8vw, 40px); }
 
   <footer>
     <p>© <span id="year">2026</span> guon220 · <span id="updated"></span></p>
-    <p><span data-ru="Фото котов" data-en="Cat photos">Фото котов</span>:
-      <a data-credit="contact" href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener noreferrer">Von.grzanka, CC BY-SA 3.0</a>,
-      <a data-credit="hero" href="https://commons.wikimedia.org/wiki/File:June_odd-eyed-cat_cropped.jpg" target="_blank" rel="noopener noreferrer">Keith Kissel, CC BY 2.0</a>,
+    <p class="credits" id="credits"><span data-ru="Фото котов" data-en="Cat photos">Фото котов</span>:
+      <a data-credit="contact" href="https://commons.wikimedia.org/wiki/File:Felis_catus-cat_on_snow.jpg" target="_blank" rel="noopener noreferrer">Von.grzanka, CC BY-SA 3.0</a>
+      <a data-credit="hero" href="https://commons.wikimedia.org/wiki/File:June_odd-eyed-cat_cropped.jpg" target="_blank" rel="noopener noreferrer">Keith Kissel, CC BY 2.0</a>
       <a data-credit="about" href="https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg" target="_blank" rel="noopener noreferrer">Alvesgaspar, CC BY-SA 3.0</a>
     </p>
   </footer>
@@ -645,13 +641,24 @@ function hearts() {
     stage.append(heart);
   }
 }
+let pointerFrame = 0;
 $('home').addEventListener('pointermove', event => {
   if (still() || event.pointerType !== 'mouse') return;
-  const x = event.clientX / innerWidth - .5;
-  const y = event.clientY / innerHeight - .5;
-  $('catBtn').parentElement.style.transform = `translate(${x * 22}px, ${y * 16}px) rotate(${x * 5}deg)`;
+  cancelAnimationFrame(pointerFrame);
+  pointerFrame = requestAnimationFrame(() => {
+    const x = event.clientX / innerWidth - .5;
+    const y = event.clientY / innerHeight - .5;
+    $('catBtn').parentElement.style.transform = `translate3d(${x * 22}px, ${y * 16}px, 0) rotate(${x * 5}deg)`;
+  });
 });
-$('home').addEventListener('pointerleave', () => { $('catBtn').parentElement.style.transform = ''; });
+$('home').addEventListener('pointerleave', () => {
+  cancelAnimationFrame(pointerFrame);
+  $('catBtn').parentElement.style.transform = '';
+});
+if ('IntersectionObserver' in window) {
+  const pause = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('paused', !entry.isIntersecting)));
+  [$('home'), $('nowCard')].forEach(node => pause.observe(node));
+}
 $('catBtn').addEventListener('animationend', event => {
   if (event.animationName === 'squish') $('catBtn').classList.remove('petted');
 });
@@ -676,7 +683,8 @@ $$('[data-cat]').forEach(img => {
   });
   img.addEventListener('load', () => {
     const credit = document.querySelector(`[data-credit="${key}"]`);
-    if (credit) credit.hidden = index === 0;
+    if (credit) credit.hidden = index !== 1;
+    $('credits').hidden = $$('[data-credit]').every(node => node.hidden);
   });
   img.src = sources[0];
 });
@@ -802,7 +810,11 @@ window.addEventListener('scroll', () => {
   ticking = true;
   requestAnimationFrame(onScroll);
 }, { passive: true });
-window.addEventListener('resize', onScroll);
+window.addEventListener('resize', () => {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(onScroll);
+}, { passive: true });
 $('toTop').addEventListener('click', () => window.scrollTo({ top: 0 }));
 
 if ('IntersectionObserver' in window) {
