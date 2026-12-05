@@ -29,6 +29,10 @@
   if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
   if (hue) document.documentElement.style.setProperty('--h', hue);
+  var motion;
+  try { motion = localStorage.getItem('motion'); } catch (e) {}
+  if (motion !== 'on' && motion !== 'off') motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on';
+  document.documentElement.dataset.motion = motion;
 })();
 </script>
 <style>
@@ -83,7 +87,7 @@
   --error: oklch(50% .18 27);
   --success: oklch(50% .12 155);
 }
-:root[data-theme="light"] :is(.card:not(.alt, .now, .top-artist), .item, .nav, .topbar.scrolled) { box-shadow: 0 1px 2px rgb(0 0 0 / .07), 0 1px 3px 1px rgb(0 0 0 / .04); }
+:root[data-theme="light"] :is(.card:not(.alt, .now, .top-artist, .clock), .item, .nav, .topbar.scrolled) { box-shadow: 0 1px 2px rgb(0 0 0 / .07), 0 1px 3px 1px rgb(0 0 0 / .04); }
 :root[data-theme="light"] .blob { opacity: .5; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
@@ -258,6 +262,9 @@ span.lead-icon.ms { font-size: 22px; line-height: 40px; text-align: center; }
 .empty { background: var(--surface-container); border-radius: 20px; padding: 20px; color: var(--on-surface-variant); text-align: center; }
 .note { margin-top: 12px; }
 
+.clock { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; background: var(--secondary-container); color: var(--on-secondary-container); }
+.clock strong { display: block; font-size: clamp(40px, 7vw, 64px); font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.clock .ms { font-size: 56px; }
 .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 16px; align-items: stretch; }
 .photo { position: relative; border-radius: 28px; overflow: hidden; min-height: 320px; background: var(--primary-container); }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
@@ -325,11 +332,38 @@ footer a { text-decoration: underline; }
   .segmented button { flex: 1; padding: 0 8px; }
   .nav a { font-size: 11px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
-  .ripple { display: none; }
+:root[data-motion="off"] { scroll-behavior: auto; }
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+:root[data-motion="off"] .reveal { opacity: 1; transform: none; }
+:root[data-motion="off"] .ripple { display: none; }
+@media (min-width: 701px) {
+  :root[data-theme="light"] .hero { grid-template-columns: 1fr; text-align: center; align-content: center; gap: 28px; }
+  :root[data-theme="light"] .stage { order: -1; max-width: min(300px, 76vw); }
+  :root[data-theme="light"] .lead { margin: 0 auto; }
+  :root[data-theme="light"] .buttons { justify-content: center; }
+  :root[data-theme="light"] .about-grid, :root[data-theme="light"] .contact-grid { grid-template-columns: 1fr; }
+  :root[data-theme="light"] .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :root[data-theme="light"] { scroll-padding-bottom: 80px; }
+  :root[data-theme="light"] .topbar { left: 0; padding: 0 12px 0 16px; }
+  :root[data-theme="light"] main { margin-left: 0; padding: 64px 16px calc(80px + env(safe-area-inset-bottom)); }
+  :root[data-theme="light"] .nav { top: auto; right: 0; width: auto; height: calc(80px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); flex-direction: row; justify-content: space-around; gap: 0; }
+  :root[data-theme="light"] .nav a { width: auto; flex: 1; min-width: 0; }
+  :root[data-theme="light"] .projects { grid-template-columns: 1fr; gap: 52px; }
+  :root[data-theme="light"] .now { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding: 16px; }
+  :root[data-theme="light"] .now .icon-btn { grid-column: 1 / -1; width: 100%; }
+  :root[data-theme="light"] .art { width: 88px; height: 88px; }
+  :root[data-theme="light"] .now-track { font-size: 19px; }
+  :root[data-theme="light"] .card { padding: 20px; }
+  :root[data-theme="light"] .to-top { bottom: calc(96px + env(safe-area-inset-bottom)); right: 16px; }
+  :root[data-theme="light"] .snackbar { bottom: calc(96px + env(safe-area-inset-bottom)); }
+  :root[data-theme="light"] h1 { letter-spacing: -2px; }
+  :root[data-theme="light"] .wrap { max-width: 560px; }
+  :root[data-theme="light"] .topbar { padding: 0 max(16px, calc(50% - 280px)); }
+  :root[data-theme="light"] .nav { justify-content: center; }
+  :root[data-theme="light"] .nav a { flex: 0 1 112px; }
+  :root[data-theme="light"] h1 { font-size: 76px; }
+  :root[data-theme="light"] h2 { font-size: 38px; }
+  :root[data-theme="light"] .backdrop { display: none; }
 }
 </style>
 </head>
@@ -345,6 +379,7 @@ footer a { text-decoration: underline; }
   <div class="actions">
     <button type="button" class="icon-btn state" id="paletteBtn" aria-expanded="false" aria-label="Цвет темы" data-ru-label="Цвет темы" data-en-label="Theme color"><span class="ms" aria-hidden="true">palette</span></button>
     <button type="button" class="icon-btn state" id="themeBtn" aria-label="Сменить тему" data-ru-label="Сменить тему" data-en-label="Toggle theme"><span class="ms" id="themeIcon" aria-hidden="true">light_mode</span></button>
+    <button type="button" class="icon-btn state" id="motionBtn" aria-label="Анимации" data-ru-label="Анимации" data-en-label="Animations"><span class="ms" id="motionIcon" aria-hidden="true">animation</span></button>
     <button type="button" class="icon-btn state lang" id="langBtn" aria-label="Switch language">EN</button>
     <div class="palette" id="palette" hidden>
       <button type="button" class="swatch" style="--s:300" data-hue="300" aria-label="Violet"><span class="ms" aria-hidden="true">check</span></button>
@@ -470,6 +505,14 @@ footer a { text-decoration: underline; }
 
   <section id="about">
     <div class="head reveal"><h2 data-ru="Обо мне" data-en="About me">Обо мне</h2></div>
+    <div class="card clock reveal">
+      <div>
+        <span data-ru="Моё время (Украина)" data-en="My time (Ukraine)">Моё время (Украина)</span>
+        <strong id="clockTime">--:--:--</strong>
+        <span id="clockNote"></span>
+      </div>
+      <span class="ms" id="clockIcon" aria-hidden="true">schedule</span>
+    </div>
     <div class="about-grid reveal">
       <div class="photo"><img data-cat="about" alt="Кот" loading="lazy"></div>
       <div>
@@ -548,7 +591,7 @@ const LB_BASES = ['/api/listenbrainz', 'https://api.listenbrainz.org/1'];
 const SUPABASE_URL = 'https://eyohdmwrmmkxturvbduk.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV5b2hkbXdybW1reHR1cnZiZHVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI2ODg5ODAsImV4cCI6MjA5ODI2NDk4MH0.4GeuC79Z-hU8DZC-7tyzBhF2UZStLRSrbXShOOIrydY';
 
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+const still = () => document.documentElement.dataset.motion === 'off';
 const $ = id => document.getElementById(id);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const root = document.documentElement;
@@ -595,7 +638,7 @@ const shapes = [[12, .08], [4, .14], [8, .12], [0, 0], [6, .16]];
 let shapeIndex = 0;
 $('catBtn').style.clipPath = shape(...shapes[0]);
 function hearts() {
-  if (reduced.matches) return;
+  if (still()) return;
   const stage = $('catBtn').parentElement;
   for (let i = 0; i < 7; i++) {
     const heart = el('span', 'ms heart', i % 3 ? 'favorite' : 'pets');
@@ -612,7 +655,7 @@ function hearts() {
   }
 }
 $('home').addEventListener('pointermove', event => {
-  if (reduced.matches || event.pointerType !== 'mouse') return;
+  if (still() || event.pointerType !== 'mouse') return;
   const x = event.clientX / innerWidth - .5;
   const y = event.clientY / innerHeight - .5;
   $('catBtn').parentElement.style.transform = `translate(${x * 22}px, ${y * 16}px) rotate(${x * 5}deg)`;
@@ -670,8 +713,9 @@ $('themeBtn').addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     store.set('theme', root.dataset.theme);
     syncTheme();
+    onScroll();
   };
-  if (!document.startViewTransition || reduced.matches) return flip();
+  if (!document.startViewTransition || still()) return flip();
   const box = $('themeBtn').getBoundingClientRect();
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
@@ -685,6 +729,18 @@ window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', ev
   root.dataset.theme = event.matches ? 'light' : 'dark';
   syncTheme();
 });
+
+function syncMotion() {
+  $('motionIcon').textContent = still() ? 'motion_photos_off' : 'animation';
+  $('motionBtn').setAttribute('aria-pressed', String(!still()));
+}
+$('motionBtn').addEventListener('click', () => {
+  root.dataset.motion = still() ? 'on' : 'off';
+  store.set('motion', root.dataset.motion);
+  syncMotion();
+  snack(still() ? t('Анимации выключены', 'Animations off') : t('Анимации включены', 'Animations on'));
+});
+syncMotion();
 
 function closePalette() {
   $('palette').hidden = true;
@@ -1026,7 +1082,21 @@ $('commentForm').addEventListener('submit', async event => {
   }
 });
 
+function tick() {
+  const now = new Date();
+  const zone = { timeZone: 'Europe/Kyiv' };
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { ...zone, hour: '2-digit', hourCycle: 'h23' }).format(now));
+  const [icon, ru, en] = hour < 7 ? ['bedtime', 'Ночь, могу спать', 'Night, might be asleep']
+    : hour < 12 ? ['wb_twilight', 'Доброе утро', 'Good morning']
+    : hour < 18 ? ['light_mode', 'День, можно писать', 'Daytime, feel free to write']
+    : ['nights_stay', 'Вечер', 'Evening'];
+  $('clockTime').textContent = now.toLocaleTimeString('ru-RU', zone);
+  $('clockNote').textContent = t(ru, en);
+  $('clockIcon').textContent = icon;
+}
+
 function applyLang() {
+  tick();
   root.lang = lang;
   $('langBtn').textContent = t('EN', 'RU');
   $$('[data-ru]').forEach(node => { node.textContent = node.dataset[lang]; });
@@ -1048,6 +1118,7 @@ onScroll();
 startComments();
 loadNow();
 loadStats();
+setInterval(tick, 1000);
 setInterval(() => { if (!document.hidden) loadNow(); }, 30000);
 setInterval(() => { if (!document.hidden) loadStats(); }, 180000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) loadNow(); });
